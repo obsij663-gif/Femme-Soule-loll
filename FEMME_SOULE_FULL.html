@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="only light" />
+<meta name="supported-color-schemes" content="light" />
+<meta name="darkreader-lock" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>FEMME SOULE · FULL</title>
+<style>
+  :root { color-scheme: only light; }
+  html { background: #FFFFFF; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #FFFFFF; color: #1E1A22; display: flex; flex-direction: column; min-height: 100vh; }
+  .stage { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; touch-action: none; background: radial-gradient(ellipse at 50% 46%, #FFFFFF 0%, #FFFFFF 64%, #F4F1F4 100%); border-bottom: 1px solid #ECE7EC; min-height: 58vh; padding-top: 34px; }
+  svg { width: 100%; height: auto; max-height: 76vh; display: block; }
+  .hud { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; gap: 6px; z-index: 2; }
+  .chip { background: rgba(255,255,255,0.78); border: 1px solid #E6DEE5; border-radius: 999px; padding: 3px 9px; font-size: 10px; line-height: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 50%; color: #4A4350; }
+  .controls { padding: 14px; background: #FFFFFF; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .ctrl { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 600; color: #564E5D; }
+  .ctrl-item { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid #D5CCD4; background: #FAF8FA; color: #1E1A22; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; grid-column: 1 / -1; }
+  .btn-item { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid #D5CCD4; background: #FAF8FA; color: #1E1A22; cursor: pointer; font-weight: 600; flex: 1; min-width: 96px; }
+  .btn-item.primary { background: #231D24; color: #FFF; border-color: #231D24; }
+  [data-zone]{fill:#000;fill-opacity:0;pointer-events:all}
+  svg.dbg [data-zone]{fill:#FF3B7A;fill-opacity:.3}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="hud">
+    <span class="chip" id="statusChip">FEMME SOULE · IDLE</span>
+    <span class="chip" id="touchChip">Гладьте макушку и щёки</span>
+  </div>
+  <svg xmlns="http://www.w3.org/2000/svg" width="652" height="600" viewBox="0 0 652 600" role="img" aria-label="Интерактивная анимированная полноростовая векторная модель Femme Soule V6 с пружинной физикой волос, юбки и хвоста" class="block w-full h-auto"><defs><radialGradient id="fs-backdrop-glow" cx="50%" cy="46%" r="56%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="68%" stop-color="#F6F2F5" stop-opacity="1"/><stop offset="100%" stop-color="#EFE9EE" stop-opacity="1"/></radialGradient><linearGradient id="fs-hair-main" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#DF6695"/><stop offset="28%" stop-color="#F38FB6"/><stop offset="62%" stop-color="#FBB8D2"/><stop offset="88%" stop-color="#FEDCE9"/><stop offset="100%" stop-color="#FFF5F9"/></linearGradient><linearGradient id="fs-hair-back" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#B84874"/><stop offset="34%" stop-color="#DA6E98"/><stop offset="72%" stop-color="#F2A4C2"/><stop offset="92%" stop-color="#FBD3E3"/><stop offset="100%" stop-color="#FFF0F6"/></linearGradient><linearGradient id="fs-hair-shadow" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#A53A65" stop-opacity="0.82"/><stop offset="55%" stop-color="#CE5E89" stop-opacity="0.45"/><stop offset="100%" stop-color="#E482A7" stop-opacity="0.12"/></linearGradient><linearGradient id="fs-hair-wave-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E6739F"/><stop offset="48%" stop-color="#F8A8C6"/><stop offset="85%" stop-color="#FDD6E6"/><stop offset="100%" stop-color="#FFF6FA"/></linearGradient><linearGradient id="fs-hair-lock-inner" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#E97FA8"/><stop offset="32%" stop-color="#F9B5CF"/><stop offset="78%" stop-color="#FDE2ED"/><stop offset="100%" stop-color="#FFFFFF"/></linearGradient><linearGradient id="fs-skin-grad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#E5A9B0"/><stop offset="32%" stop-color="#F8D6D3"/><stop offset="72%" stop-color="#FBE2DD"/><stop offset="100%" stop-color="#DF9FA9"/></linearGradient><linearGradient id="fs-glove-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F7F4FA"/><stop offset="55%" stop-color="#E3DDE9"/><stop offset="100%" stop-color="#C9C1D3"/></linearGradient><linearGradient id="fs-tail-grad" x1="0%" y1="0%" x2="100%" y2="55%"><stop offset="0%" stop-color="#26222C"/><stop offset="42%" stop-color="#3C3745"/><stop offset="78%" stop-color="#554E5F"/><stop offset="100%" stop-color="#726A7D"/></linearGradient><linearGradient id="fs-stocking-grad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1E1A24"/><stop offset="28%" stop-color="#2D2836"/><stop offset="56%" stop-color="#433D4E"/><stop offset="78%" stop-color="#696176"/><stop offset="93%" stop-color="#A59DB1"/><stop offset="100%" stop-color="#C8C1D2"/></linearGradient><linearGradient id="fs-stocking-cyl" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#120F17" stop-opacity="0.68"/><stop offset="24%" stop-color="#FFFFFF" stop-opacity="0.25"/><stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.05"/><stop offset="82%" stop-color="#16131D" stop-opacity="0.38"/><stop offset="100%" stop-color="#100D15" stop-opacity="0.64"/></linearGradient><linearGradient id="fs-cuff-grad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#18151E"/><stop offset="28%" stop-color="#352F3E"/><stop offset="68%" stop-color="#26212E"/><stop offset="100%" stop-color="#15121B"/></linearGradient><linearGradient id="fs-corset-grad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#858894"/><stop offset="26%" stop-color="#C2C5CF"/><stop offset="50%" stop-color="#D9DCE4"/><stop offset="76%" stop-color="#ACAFBB"/><stop offset="100%" stop-color="#7B7E8B"/></linearGradient><linearGradient id="fs-skirt-grad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#211E27"/><stop offset="48%" stop-color="#34303B"/><stop offset="85%" stop-color="#27232E"/><stop offset="100%" stop-color="#19161E"/></linearGradient><linearGradient id="fs-shoe-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#453E50"/><stop offset="42%" stop-color="#25202C"/><stop offset="82%" stop-color="#15121A"/><stop offset="100%" stop-color="#0C0A0F"/></linearGradient><linearGradient id="fs-shoe-sheen" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.06"/><stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.34"/><stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.1"/><stop offset="100%" stop-color="#000000" stop-opacity="0.28"/></linearGradient></defs><g transform="translate(326, 14) scale(0.7526315789473684)"><g id="joint-pelvis" transform="translate(0, 0.35613256594458986) rotate(0 -4 310)"><g id="joint-torso" transform="rotate(0.017019739449255618 -3 292)"><g id="anim-back-hair" class="cursor-pointer" transform="rotate(-1.6662059995977658 -2 110)"><path d="M -62 94&#10;                       C -98 118, -126 185, -136 254&#10;                       C -143 298, -128 324, -108 334&#10;                       C -124 358, -118 394, -92 408&#10;                       C -72 419, -48 408, -32 396&#10;                       C -10 412, 22 414, 46 398&#10;                       C 72 414, 102 402, 115 374&#10;                       C 129 344, 121 315, 106 296&#10;                       C 127 266, 125 205, 102 152&#10;                       C 86 114, 66 94, 48 86 Z" fill="url(#fs-hair-back)" stroke="#231D24" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/><path d="M -52 142&#10;                       C -72 192, -82 252, -74 316&#10;                       C -66 346, -54 374, -36 392&#10;                       C -12 404, 18 404, 42 392&#10;                       C 62 374, 74 342, 78 308&#10;                       C 84 248, 74 188, 52 142 Z" fill="#9D3B63" opacity="0.44"/><path d="M -98 205&#10;                       C -116 250, -122 294, -104 328&#10;                       C -86 306, -78 274, -76 242&#10;                       C -68 286, -64 334, -44 374&#10;                       C -28 348, -22 316, -20 284&#10;                       C -6 322, 6 356, 24 382&#10;                       C 34 348, 36 312, 34 278&#10;                       C 52 314, 68 344, 88 362&#10;                       C 104 326, 104 282, 92 238 Z" fill="#BE4E7A" opacity="0.46"/><path d="M -112 318&#10;                       C -104 345, -92 385, -66 396&#10;                       C -44 405, -24 388, -8 378&#10;                       C 12 394, 38 398, 62 384&#10;                       C 88 394, 104 366, 106 334&#10;                       C 88 352, 64 358, 44 344&#10;                       C 22 362, -6 364, -26 346&#10;                       C -52 364, -86 354, -112 318 Z" fill="#FDE8F1" opacity="0.95"/><g fill="none" stroke="#9F3D65" stroke-width="1.55" stroke-linecap="round" opacity="0.82"><path d="M -86 168 C -106 218, -116 268, -106 324"/><path d="M -68 214 C -84 268, -88 326, -72 388"/><path d="M -42 292 C -46 334, -42 368, -32 394"/><path d="M 38 292 C 42 334, 40 368, 30 394"/><path d="M 74 172 C 94 222, 104 268, 94 318"/><path d="M 58 216 C 74 268, 80 326, 66 382"/></g><g fill="none" stroke="#FFF4F9" stroke-width="2.4" stroke-linecap="round" opacity="0.88"><path d="M -98 228 C -110 262, -110 294, -98 320"/><path d="M -82 342 C -84 366, -76 384, -64 394"/><path d="M 88 226 C 100 258, 100 288, 88 314"/><path d="M 74 340 C 78 364, 70 382, 58 390"/></g><g fill="none" stroke="#231D24" stroke-width="1.35" stroke-linecap="round" opacity="0.85"><path d="M -133 266 C -140 284, -138 302, -130 314"/><path d="M 118 258 C 126 276, 125 294, 117 308"/><path d="M -94 406 C -86 416, -76 420, -68 418"/><path d="M 86 402 C 78 412, 68 416, 60 414"/></g><g transform="rotate(0.6821126858770313 -86 168)"><path d="M -84 162&#10;                         C -104 176, -124 186, -144 184&#10;                         C -160 182, -172 172, -176 158&#10;                         C -166 166, -154 168, -142 162&#10;                         C -130 156, -122 144, -108 144&#10;                         C -96 144, -88 152, -84 162 Z" fill="url(#fs-hair-wave-grad)" stroke="#231D24" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/><path d="M -92 173&#10;                         C -112 190, -136 198, -156 190&#10;                         C -164 187, -170 181, -172 174&#10;                         C -158 183, -140 184, -122 176&#10;                         C -110 171, -100 166, -92 173 Z" fill="#DF6B98" stroke="#231D24" stroke-width="1.85" stroke-linejoin="round"/><path d="M -90 167&#10;                         C -108 180, -130 184, -148 179&#10;                         C -134 175, -118 168, -104 159 Z" fill="#C65480" opacity="0.48"/><path d="M -164 167 C -152 174, -136 173, -122 163 C -112 156, -102 153, -92 156" fill="none" stroke="#FFF6FA" stroke-width="2.2" stroke-linecap="round"/><path d="M -146 184 C -158 194, -168 196, -176 192" fill="none" stroke="#231D24" stroke-width="1.35" stroke-linecap="round"/></g><g transform="rotate(-0.7314257304235727 88 174)"><path d="M 86 168&#10;                         C 106 182, 126 192, 146 190&#10;                         C 162 188, 174 178, 178 164&#10;                         C 168 172, 156 174, 144 168&#10;                         C 132 162, 124 150, 110 150&#10;                         C 98 150, 90 158, 86 168 Z" fill="url(#fs-hair-wave-grad)" stroke="#231D24" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round"/><path d="M 94 179&#10;                         C 114 196, 138 204, 158 196&#10;                         C 166 193, 172 187, 174 180&#10;                         C 160 189, 142 190, 124 182&#10;                         C 112 177, 102 172, 94 179 Z" fill="#DF6B98" stroke="#231D24" stroke-width="1.85" stroke-linejoin="round"/><path d="M 92 173&#10;                         C 110 186, 132 190, 150 185&#10;                         C 136 181, 120 174, 106 165 Z" fill="#C65480" opacity="0.48"/><path d="M 166 173 C 154 180, 138 179, 124 169 C 114 162, 104 159, 94 162" fill="none" stroke="#FFF6FA" stroke-width="2.2" stroke-linecap="round"/><path d="M 148 190 C 160 200, 170 202, 178 198" fill="none" stroke="#231D24" stroke-width="1.35" stroke-linecap="round"/></g></g></g><g id="anim-tail-group" class="cursor-pointer" transform="rotate(-2.8131207868906456 -30 356)"><g transform="translate(-4.587381902596638, -3.4058853176197434) rotate(-3.17587977872075 -120 496)"><path d="M -26 364&#10;                       C -76 386, -126 436, -122 496&#10;                       C -118 552, -62 576, 8 564&#10;                       C 68 554, 122 536, 168 504&#10;                       C 142 544, 86 582, 12 590&#10;                       C -78 600, -154 566, -156 494&#10;                       C -158 424, -104 366, -34 344 Z" fill="url(#fs-tail-grad)" stroke="#1F1B22" stroke-width="2.6" stroke-linejoin="round"/><path d="M -38 352 C -98 378, -146 432, -147 492 C -148 548, -88 584, -8 583 C 58 582, 116 554, 154 518" fill="none" stroke="#857E90" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/><path d="M -30 368 C -80 392, -124 440, -120 496 C -116 548, -62 572, 8 561 C 62 552, 114 535, 158 507" fill="none" stroke="#18151C" stroke-width="4.5" stroke-linecap="round" opacity="0.5"/><path d="M -112 436 C -98 426, -86 438, -94 452 C -104 464, -120 450, -112 436 Z" fill="#736C7D" opacity="0.75"/><path d="M -134 488 C -118 482, -114 504, -128 514 C -140 520, -148 498, -134 488 Z" fill="#201C25" opacity="0.82"/><path d="M -132 454 C -122 448, -118 462, -126 468 C -134 472, -140 460, -132 454 Z" fill="#888194" opacity="0.55"/><path d="M -88 548 C -72 540, -60 554, -74 566 C -86 574, -100 558, -88 548 Z" fill="#7D7688" opacity="0.72"/><path d="M -18 574 C 4 566, 14 578, -2 586 C -16 592, -32 580, -18 574 Z" fill="#201C25" opacity="0.82"/><path d="M 24 566 C 40 558, 52 566, 38 575 C 24 581, 12 572, 24 566 Z" fill="#231F28" opacity="0.7"/><path d="M 56 562 C 74 552, 86 562, 70 572 C 56 578, 44 568, 56 562 Z" fill="#837D8F" opacity="0.72"/><path d="M 96 544 C 110 536, 120 544, 108 552 C 96 558, 86 549, 96 544 Z" fill="#242029" opacity="0.72"/><circle cx="-106" cy="526" r="5.2" fill="#8D8699" opacity="0.7"/><circle cx="-105" cy="525" r="2.2" fill="#ABA4B6" opacity="0.65"/><circle cx="-48" cy="578" r="4.8" fill="#8D8699" opacity="0.7"/><circle cx="104" cy="546" r="4.2" fill="#8D8699" opacity="0.7"/><circle cx="132" cy="528" r="3.2" fill="#968FA2" opacity="0.65"/></g></g><g id="layer-legs"><g id="joint-hip-l" transform="rotate(0 -31 384)"><path d="M -51 368&#10;                       C -60 392, -61 416, -55 435&#10;                       Q -31 442 -7 434&#10;                       C -6 416, -7 392, -9 370 Z" fill="url(#fs-skin-grad)" stroke="#231D24" stroke-width="2.5" stroke-linejoin="round"/><path d="M -51 380 L -9 382 L -8 401 Q -30 407 -53 400 Z" fill="#D49AA9" opacity="0.66"/><path d="M -51 380 C -60 400, -61 416, -55 435 L -41 438 C -45 420, -44 401, -38 381 Z" fill="#E5B0BE" opacity="0.62"/><path d="M -16 382 L -9 382 C -7 400, -6 416, -7 434 L -15 435 C -14 418, -14 400, -16 382 Z" fill="#E6B2C0" opacity="0.5"/><path d="M -31 397 C -32 410, -31 421, -30 430" fill="none" stroke="#FFF9FB" stroke-width="3.1" stroke-linecap="round" opacity="0.82"/><path d="M -55 431 Q -31 438.5 -7 430" fill="none" stroke="#C57B8E" stroke-width="3.1" stroke-linecap="round"/><path d="M -53 429 Q -31 436 -9 428" fill="none" stroke="#FFF4F7" stroke-width="1.3" stroke-linecap="round" opacity="0.78"/><path d="M -55 434&#10;                       C -57 459, -49 486, -41 509&#10;                       Q -28 514 -15 509&#10;                       C -10 486, -7 459, -7 434&#10;                       Q -31 441 -55 434 Z" fill="url(#fs-stocking-grad)" stroke="#231D24" stroke-width="2.6" stroke-linejoin="round"/><path d="M -55 434&#10;                       C -57 459, -49 486, -41 509&#10;                       Q -28 514 -15 509&#10;                       C -10 486, -7 459, -7 434&#10;                       Q -31 441 -55 434 Z" fill="url(#fs-stocking-cyl)"/><path d="M -55 434 C -57 459, -49 486, -41 509 L -35 511 C -43 487, -50 460, -48 436 Z" fill="#16131C" opacity="0.44"/><path d="M -32 450 C -33 474, -31 494, -29 510" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.34"/><path d="M -11 452 C -10 472, -11 490, -13 506" fill="none" stroke="#9B92A8" stroke-width="1.35" stroke-linecap="round" opacity="0.48"/><path d="M -50 452 C -39 456, -26 457, -15 453" fill="none" stroke="#17141E" stroke-width="1.6" stroke-linecap="round" opacity="0.62"/><path d="M -46 457 C -36 461, -26 461, -18 458" fill="none" stroke="#7A7188" stroke-width="1.25" stroke-linecap="round" opacity="0.54"/><path d="M -45 489 C -37 494, -28 496, -19 493" fill="none" stroke="#1A1722" stroke-width="1.45" stroke-linecap="round" opacity="0.55"/><path d="M -42 495 C -35 499, -27 500, -21 498" fill="none" stroke="#847C92" stroke-width="1.15" stroke-linecap="round" opacity="0.48"/><path d="M -55 433.5 Q -31 441.5 -7 433.5 L -7 449 Q -31 456.5 -55 449 Z" fill="url(#fs-cuff-grad)" stroke="#19161F" stroke-width="2.2" stroke-linejoin="round"/><path d="M -53.5 435.5 Q -31 443.2 -8.5 435.5" fill="none" stroke="#6B6378" stroke-width="1.25" stroke-linecap="round" opacity="0.75"/><path d="M -53.5 447.2 Q -31 454.8 -8.5 447.2" fill="none" stroke="#120F17" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/><g stroke="#494254" stroke-width="1" stroke-linecap="round" opacity="0.55"><line x1="-51" y1="436" x2="-51" y2="448"/><line x1="-43" y1="438" x2="-43" y2="450"/><line x1="-33" y1="439" x2="-33" y2="451"/><line x1="-23" y1="439" x2="-23" y2="451"/><line x1="-15" y1="437" x2="-15" y2="449"/></g><g stroke="#F5F2F9" stroke-width="1.55" stroke-linecap="round"><line x1="-48.5" y1="437.5" x2="-46.5" y2="446.5"/><line x1="-51" y1="441.5" x2="-44.5" y2="442.5"/><line x1="-38.5" y1="438.5" x2="-36.5" y2="447.5"/><line x1="-41" y1="442.5" x2="-34.5" y2="443.5"/><line x1="-28.5" y1="439" x2="-27.5" y2="448"/><line x1="-31" y1="443" x2="-24.5" y2="443"/><line x1="-19.5" y1="438" x2="-18.5" y2="447"/><line x1="-22" y1="442.5" x2="-15.5" y2="441.5"/><line x1="-11.5" y1="436.5" x2="-11" y2="445.5"/><line x1="-13.5" y1="441" x2="-9" y2="440.5"/></g><g id="joint-knee-l" transform="rotate(0 -29 507)"><path d="M -41 503&#10;                         C -44 516, -46 527, -49 544&#10;                         C -53 566, -50 590, -41 614&#10;                         C -37 638, -34 665, -33 692&#10;                         L -20 692&#10;                         C -18 665, -16 638, -13 614&#10;                         C -9 588, -9 561, -13 539&#10;                         C -14 525, -14 514, -15 503&#10;                         Q -28 508 -41 503 Z" fill="url(#fs-stocking-grad)" stroke="#231D24" stroke-width="2.6" stroke-linejoin="round"/><path d="M -41 503&#10;                         C -44 516, -46 527, -49 544&#10;                         C -53 566, -50 590, -41 614&#10;                         C -37 638, -34 665, -33 692&#10;                         L -20 692&#10;                         C -18 665, -16 638, -13 614&#10;                         C -9 588, -9 561, -13 539&#10;                         C -14 525, -14 514, -15 503&#10;                         Q -28 508 -41 503 Z" fill="url(#fs-stocking-cyl)"/><path d="M -33 498 C -36 506, -35 515, -31 521" fill="none" stroke="#1E1A24" stroke-width="1.65" stroke-linecap="round" opacity="0.68"/><path d="M -22 500 C -20 508, -21 515, -24 521" fill="none" stroke="#1E1A24" stroke-width="1.55" stroke-linecap="round" opacity="0.56"/><ellipse cx="-28" cy="508" rx="4.2" ry="5.5" fill="#FFFFFF" opacity="0.14"/><path d="M -41 512 C -34 518, -26 519, -18 515" fill="none" stroke="#191620" stroke-width="1.55" stroke-linecap="round" opacity="0.68"/><path d="M -39 518 C -32 523, -24 523, -17 519" fill="none" stroke="#7D758B" stroke-width="1.2" stroke-linecap="round" opacity="0.54"/><path d="M -29 534 C -30 568, -28 608, -27 654" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.34"/><path d="M -45 548 C -47 567, -45 585, -39 601" fill="none" stroke="#1F1B25" stroke-width="1.45" stroke-linecap="round" opacity="0.44"/><path d="M -33.5 666 C -29 670, -24 670, -19.5 665" fill="none" stroke="#2E2936" stroke-width="1.45" stroke-linecap="round" opacity="0.68"/><path d="M -33 673 C -28.5 677.5, -23.5 677.5, -20 672.5" fill="none" stroke="#4E4759" stroke-width="1.35" stroke-linecap="round" opacity="0.66"/><path d="M -33 680 C -28 684, -23 683.5, -20 679" fill="none" stroke="#2B2633" stroke-width="1.3" stroke-linecap="round" opacity="0.62"/><path d="M -36 632 Q -27 636 -17 632 L -18 645 Q -27 649 -35 645 Z" fill="#5A5366" stroke="#2E2938" stroke-width="1.2"/><path d="M -35 651 Q -27 654 -18 651 L -18 656 Q -27 659 -34 656 Z" fill="#787183"/><g id="joint-ankle-l" transform="rotate(0 -28 688)"><path d="M -23 696 L -17.5 696 L -16.5 735.5 L -22.5 735.5 L -24.5 706 Z" fill="#141118" stroke="#0D0B10" stroke-width="1.8" stroke-linejoin="round"/><line x1="-19" y1="698" x2="-18" y2="733" stroke="#575063" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/><path d="M -34.5 683.5&#10;                           C -37.5 698, -40.5 717, -38.5 732.5&#10;                           C -36.5 740.5, -24.5 741.5, -20.5 733.5&#10;                           C -18.5 725.5, -20.5 712, -18.5 703.5&#10;                           C -17.5 697.5, -17.5 689.5, -18.5 683.5&#10;                           C -22.5 698, -30.5 699, -34.5 683.5 Z" fill="url(#fs-shoe-grad)" stroke="#120F16" stroke-width="2.5" stroke-linejoin="round"/><path d="M -34.5 683.5&#10;                           C -37.5 698, -40.5 717, -38.5 732.5&#10;                           C -36.5 740.5, -24.5 741.5, -20.5 733.5&#10;                           C -18.5 725.5, -20.5 712, -18.5 703.5&#10;                           C -17.5 697.5, -17.5 689.5, -18.5 683.5&#10;                           C -22.5 698, -30.5 699, -34.5 683.5 Z" fill="url(#fs-shoe-sheen)"/><path d="M -38.8 729.5 C -37 738.5, -24.5 739.5, -20.5 731.5 L -20.2 734.5 C -24.5 742, -36.8 741, -38.8 733 Z" fill="#0E0C12" stroke="#09080C" stroke-width="1.3"/><path d="M -37.5 728.5 C -34.5 735.5, -25.5 736, -21.8 729.5" fill="none" stroke="#6C6478" stroke-width="1.2" stroke-linecap="round" opacity="0.78"/><path d="M -33.2 685.5 C -30.2 697.5, -22.8 697.5, -19.8 685.5 C -22.8 691.5, -30.2 691.5, -33.2 685.5 Z" fill="#C8C1D1"/><path d="M -33.5 687.5 C -29.5 699.5, -22.5 699.5, -19.5 687.5" fill="none" stroke="#6B6377" stroke-width="1.5" stroke-linecap="round"/><path d="M -36.8 701.5 C -31 706.5, -24 706.5, -19.2 701.5 L -19.5 706.2 C -24.2 711.2, -31.2 711.2, -37.2 706.2 Z" fill="#2A2433" stroke="#110E15" stroke-width="1.5" stroke-linejoin="round"/><path d="M -35.8 702.8 C -30.8 707.2, -24.5 707.2, -20.2 702.8" fill="none" stroke="#7B7387" stroke-width="1" stroke-linecap="round" opacity="0.85"/><rect x="-35.8" y="701.4" width="5.2" height="5" rx="1.1" fill="#3A3444" stroke="#E8E3EF" stroke-width="1.25"/><line x1="-33.2" y1="702.2" x2="-33.2" y2="705.6" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round"/><path d="M -36.2 715.5 C -31.8 721.2, -25.8 721.2, -21.8 715.5" fill="none" stroke="#141119" stroke-width="1.6" stroke-linecap="round"/><path d="M -35.8 714.3 C -31.6 719.8, -26 719.8, -22.2 714.3" fill="none" stroke="#7B7388" stroke-width="1.35" stroke-linecap="round"/><ellipse cx="-31.2" cy="725.5" rx="4.5" ry="2.1" fill="#766E83" opacity="0.68"/><ellipse cx="-32.2" cy="724.8" rx="2.1" ry="0.9" fill="#C9C2D4" opacity="0.72"/></g></g></g><g id="joint-hip-r" transform="rotate(0 23 384)"><path d="M 43 368&#10;                       C 52 392, 53 416, 47 435&#10;                       Q 23 442 -1 434&#10;                       C -2 416, -1 392, 1 370 Z" fill="url(#fs-skin-grad)" stroke="#231D24" stroke-width="2.5" stroke-linejoin="round"/><path d="M 43 380 L 1 382 L 0 401 Q 22 407 45 400 Z" fill="#D49AA9" opacity="0.66"/><path d="M 43 380 C 52 400, 53 416, 47 435 L 33 438 C 37 420, 36 401, 30 381 Z" fill="#E5B0BE" opacity="0.62"/><path d="M 8 382 L 1 382 C -1 400, -2 416, -1 434 L 7 435 C 6 418, 6 400, 8 382 Z" fill="#E6B2C0" opacity="0.5"/><path d="M 23 397 C 24 410, 23 421, 22 430" fill="none" stroke="#FFF9FB" stroke-width="3.1" stroke-linecap="round" opacity="0.82"/><path d="M 47 431 Q 23 438.5 -1 430" fill="none" stroke="#C57B8E" stroke-width="3.1" stroke-linecap="round"/><path d="M 45 429 Q 23 436 1 428" fill="none" stroke="#FFF4F7" stroke-width="1.3" stroke-linecap="round" opacity="0.78"/><path d="M 47 434&#10;                       C 49 459, 41 486, 33 509&#10;                       Q 20 514 7 509&#10;                       C 2 486, -1 459, -1 434&#10;                       Q 23 441 47 434 Z" fill="url(#fs-stocking-grad)" stroke="#231D24" stroke-width="2.6" stroke-linejoin="round"/><path d="M 47 434&#10;                       C 49 459, 41 486, 33 509&#10;                       Q 20 514 7 509&#10;                       C 2 486, -1 459, -1 434&#10;                       Q 23 441 47 434 Z" fill="url(#fs-stocking-cyl)"/><path d="M 47 434 C 49 459, 41 486, 33 509 L 27 511 C 35 487, 42 460, 40 436 Z" fill="#16131C" opacity="0.44"/><path d="M 24 450 C 25 474, 23 494, 21 510" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.34"/><path d="M 3 452 C 2 472, 3 490, 5 506" fill="none" stroke="#9B92A8" stroke-width="1.35" stroke-linecap="round" opacity="0.48"/><path d="M 42 452 C 31 456, 18 457, 7 453" fill="none" stroke="#17141E" stroke-width="1.6" stroke-linecap="round" opacity="0.62"/><path d="M 38 457 C 28 461, 18 461, 10 458" fill="none" stroke="#7A7188" stroke-width="1.25" stroke-linecap="round" opacity="0.54"/><path d="M 37 489 C 29 494, 20 496, 11 493" fill="none" stroke="#1A1722" stroke-width="1.45" stroke-linecap="round" opacity="0.55"/><path d="M 34 495 C 27 499, 19 500, 13 498" fill="none" stroke="#847C92" stroke-width="1.15" stroke-linecap="round" opacity="0.48"/><path d="M 47 433.5 Q 23 441.5 -1 433.5 L -1 449 Q 23 456.5 47 449 Z" fill="url(#fs-cuff-grad)" stroke="#19161F" stroke-width="2.2" stroke-linejoin="round"/><path d="M 45.5 435.5 Q 23 443.2 0.5 435.5" fill="none" stroke="#6B6378" stroke-width="1.25" stroke-linecap="round" opacity="0.75"/><path d="M 45.5 447.2 Q 23 454.8 0.5 447.2" fill="none" stroke="#120F17" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/><g stroke="#494254" stroke-width="1" stroke-linecap="round" opacity="0.55"><line x1="43" y1="436" x2="43" y2="448"/><line x1="35" y1="438" x2="35" y2="450"/><line x1="25" y1="439" x2="25" y2="451"/><line x1="15" y1="439" x2="15" y2="451"/><line x1="7" y1="437" x2="7" y2="449"/></g><g stroke="#F5F2F9" stroke-width="1.55" stroke-linecap="round"><line x1="40.5" y1="437.5" x2="38.5" y2="446.5"/><line x1="43" y1="441.5" x2="36.5" y2="442.5"/><line x1="30.5" y1="438.5" x2="28.5" y2="447.5"/><line x1="33" y1="442.5" x2="26.5" y2="443.5"/><line x1="20.5" y1="439" x2="19.5" y2="448"/><line x1="23" y1="443" x2="16.5" y2="443"/><line x1="11.5" y1="438" x2="10.5" y2="447"/><line x1="14" y1="442.5" x2="7.5" y2="441.5"/><line x1="3.5" y1="436.5" x2="3" y2="445.5"/><line x1="5.5" y1="441" x2="1" y2="440.5"/></g><g id="joint-knee-r" transform="rotate(0 21 507)"><path d="M 33 503&#10;                         C 36 516, 38 527, 41 544&#10;                         C 45 566, 42 590, 33 614&#10;                         C 29 638, 26 665, 25 692&#10;                         L 12 692&#10;                         C 10 665, 8 638, 5 614&#10;                         C 1 588, 1 561, 5 539&#10;                         C 6 525, 6 514, 7 503&#10;                         Q 20 508 33 503 Z" fill="url(#fs-stocking-grad)" stroke="#231D24" stroke-width="2.6" stroke-linejoin="round"/><path d="M 33 503&#10;                         C 36 516, 38 527, 41 544&#10;                         C 45 566, 42 590, 33 614&#10;                         C 29 638, 26 665, 25 692&#10;                         L 12 692&#10;                         C 10 665, 8 638, 5 614&#10;                         C 1 588, 1 561, 5 539&#10;                         C 6 525, 6 514, 7 503&#10;                         Q 20 508 33 503 Z" fill="url(#fs-stocking-cyl)"/><path d="M 25 498 C 28 506, 27 515, 23 521" fill="none" stroke="#1E1A24" stroke-width="1.65" stroke-linecap="round" opacity="0.68"/><path d="M 14 500 C 12 508, 13 515, 16 521" fill="none" stroke="#1E1A24" stroke-width="1.55" stroke-linecap="round" opacity="0.56"/><ellipse cx="20" cy="508" rx="4.2" ry="5.5" fill="#FFFFFF" opacity="0.14"/><path d="M 33 512 C 26 518, 18 519, 10 515" fill="none" stroke="#191620" stroke-width="1.55" stroke-linecap="round" opacity="0.68"/><path d="M 31 518 C 24 523, 16 523, 9 519" fill="none" stroke="#7D758B" stroke-width="1.2" stroke-linecap="round" opacity="0.54"/><path d="M 21 534 C 22 568, 20 608, 19 654" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.34"/><path d="M 37 548 C 39 567, 37 585, 31 601" fill="none" stroke="#1F1B25" stroke-width="1.45" stroke-linecap="round" opacity="0.44"/><path d="M 25.5 666 C 21 670, 16 670, 11.5 665" fill="none" stroke="#2E2936" stroke-width="1.45" stroke-linecap="round" opacity="0.68"/><path d="M 25 673 C 20.5 677.5, 15.5 677.5, 12 672.5" fill="none" stroke="#4E4759" stroke-width="1.35" stroke-linecap="round" opacity="0.66"/><path d="M 25 680 C 20 684, 15 683.5, 12 679" fill="none" stroke="#2B2633" stroke-width="1.3" stroke-linecap="round" opacity="0.62"/><path d="M 28 632 Q 19 636 9 632 L 10 645 Q 19 649 27 645 Z" fill="#5A5366" stroke="#2E2938" stroke-width="1.2"/><path d="M 27 651 Q 19 654 10 651 L 10 656 Q 19 659 26 656 Z" fill="#787183"/><g id="joint-ankle-r" transform="rotate(0 20 688)"><path d="M 15 696 L 9.5 696 L 8.5 735.5 L 14.5 735.5 L 16.5 706 Z" fill="#141118" stroke="#0D0B10" stroke-width="1.8" stroke-linejoin="round"/><line x1="11" y1="698" x2="10" y2="733" stroke="#575063" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/><path d="M 26.5 683.5&#10;                           C 29.5 698, 32.5 717, 30.5 732.5&#10;                           C 28.5 740.5, 16.5 741.5, 12.5 733.5&#10;                           C 10.5 725.5, 12.5 712, 10.5 703.5&#10;                           C 9.5 697.5, 9.5 689.5, 10.5 683.5&#10;                           C 14.5 698, 22.5 699, 26.5 683.5 Z" fill="url(#fs-shoe-grad)" stroke="#120F16" stroke-width="2.5" stroke-linejoin="round"/><path d="M 26.5 683.5&#10;                           C 29.5 698, 32.5 717, 30.5 732.5&#10;                           C 28.5 740.5, 16.5 741.5, 12.5 733.5&#10;                           C 10.5 725.5, 12.5 712, 10.5 703.5&#10;                           C 9.5 697.5, 9.5 689.5, 10.5 683.5&#10;                           C 14.5 698, 22.5 699, 26.5 683.5 Z" fill="url(#fs-shoe-sheen)"/><path d="M 30.8 729.5 C 29 738.5, 16.5 739.5, 12.5 731.5 L 12.2 734.5 C 16.5 742, 28.8 741, 30.8 733 Z" fill="#0E0C12" stroke="#09080C" stroke-width="1.3"/><path d="M 29.5 728.5 C 26.5 735.5, 17.5 736, 13.8 729.5" fill="none" stroke="#6C6478" stroke-width="1.2" stroke-linecap="round" opacity="0.78"/><path d="M 25.2 685.5 C 22.2 697.5, 14.8 697.5, 11.8 685.5 C 14.8 691.5, 22.2 691.5, 25.2 685.5 Z" fill="#C8C1D1"/><path d="M 25.5 687.5 C 21.5 699.5, 14.5 699.5, 11.5 687.5" fill="none" stroke="#6B6377" stroke-width="1.5" stroke-linecap="round"/><path d="M 28.8 701.5 C 23 706.5, 16 706.5, 11.2 701.5 L 11.5 706.2 C 16.2 711.2, 23.2 711.2, 29.2 706.2 Z" fill="#2A2433" stroke="#110E15" stroke-width="1.5" stroke-linejoin="round"/><path d="M 27.8 702.8 C 22.8 707.2, 16.5 707.2, 12.2 702.8" fill="none" stroke="#7B7387" stroke-width="1" stroke-linecap="round" opacity="0.85"/><rect x="22.6" y="701.4" width="5.2" height="5" rx="1.1" fill="#3A3444" stroke="#E8E3EF" stroke-width="1.25"/><line x1="25.2" y1="702.2" x2="25.2" y2="705.6" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round"/><path d="M 28.2 715.5 C 23.8 721.2, 17.8 721.2, 13.8 715.5" fill="none" stroke="#141119" stroke-width="1.6" stroke-linecap="round"/><path d="M 27.8 714.3 C 23.6 719.8, 18 719.8, 14.2 714.3" fill="none" stroke="#7B7388" stroke-width="1.35" stroke-linecap="round"/><ellipse cx="23.2" cy="725.5" rx="4.5" ry="2.1" fill="#766E83" opacity="0.68"/><ellipse cx="24.2" cy="724.8" rx="2.1" ry="0.9" fill="#C9C2D4" opacity="0.72"/></g></g></g></g><g id="anim-skirt-group" class="cursor-pointer" transform="rotate(-0.7739160650444408 -4 306)"><g transform="translate(-4, 374) scale(0.9971140371314238, 1.0038479504914348) translate(4, -374)"><path d="M -68 374&#10;                       C -74 390, -56 398, -42 390&#10;                       C -34 402, -16 404, -6 394&#10;                       C 6 406, 26 404, 34 392&#10;                       C 48 400, 66 390, 62 374 Z" fill="#17141B" stroke="#110F14" stroke-width="2.3" stroke-linejoin="round"/><path d="M -54 388 Q -48 394 -42 387 M -24 394 Q -16 400 -8 392 M 12 394 Q 20 400 28 391" fill="none" stroke="#3C3745" stroke-width="1.5" stroke-linecap="round"/></g><path d="M -32 308&#10;                     L 24 308&#10;                     C 46 334, 68 358, 79 380&#10;                     C 64 388, 49 382, 38 374&#10;                     C 27 388, 8 390, -4 378&#10;                     C -16 390, -37 390, -48 376&#10;                     C -61 386, -78 384, -87 374&#10;                     C -74 352, -52 330, -32 308 Z" fill="url(#fs-skirt-grad)" stroke="#17141A" stroke-width="2.5" stroke-linejoin="round"/><path d="M -20 312 L 12 312 L 22 368 Q -4 374 -30 368 Z" fill="#2E2A35" stroke="#1A171F" stroke-width="1.7" stroke-linejoin="round"/><path d="M -26 312 C -34 338, -44 360, -58 377" fill="none" stroke="#141118" stroke-width="2.2" stroke-linecap="round"/><path d="M -18 312 C -24 338, -32 362, -44 378" fill="none" stroke="#464050" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/><path d="M 12 312 C 18 338, 26 360, 34 374" fill="none" stroke="#141118" stroke-width="2.2" stroke-linecap="round"/><path d="M 20 312 C 30 336, 40 358, 48 376" fill="none" stroke="#464050" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/><g stroke="#EAE6EE" stroke-width="1.55" stroke-linecap="round" opacity="0.92"><line x1="-66" y1="367" x2="-61" y2="375"/><line x1="-55" y1="370" x2="-52" y2="378"/><line x1="-34" y1="374" x2="-33" y2="383"/><line x1="-22" y1="375" x2="-22" y2="384"/><line x1="6" y1="375" x2="7" y2="384"/><line x1="18" y1="374" x2="20" y2="383"/><line x1="48" y1="371" x2="52" y2="379"/><line x1="60" y1="368" x2="64" y2="375"/></g><path d="M -31 292 Q -4 297 23 292 L 26 314 Q -4 319 -34 314 Z" fill="#201D24" stroke="#141217" stroke-width="2.4" stroke-linejoin="round"/><path d="M -30 295 Q -4 299 22 295" fill="none" stroke="#46404F" stroke-width="1.3" stroke-linecap="round"/><rect x="-13" y="296" width="18" height="18" rx="2" fill="none" stroke="#3C3745" stroke-width="1.3"/><g fill="#D8D4DF"><circle cx="-19" cy="299" r="1.3"/><circle cx="-19" cy="305" r="1.3"/><circle cx="-19" cy="311" r="1.3"/><circle cx="11" cy="299" r="1.3"/><circle cx="11" cy="305" r="1.3"/><circle cx="11" cy="311" r="1.3"/></g><g stroke="#F5F3F7" stroke-width="2.3" stroke-linecap="round"><line x1="-4" y1="298" x2="-4" y2="312"/><line x1="-10" y1="304" x2="2" y2="304"/></g></g><g id="anim-bodice-group" transform="rotate(0.017019739449255618 -3 292)"><g id="joint-shoulder-r" class="cursor-pointer" transform="rotate(0.6462454518364305 26 212)"><path d="M 21 202 C 42 204, 53 220, 49 242 L 28 244 Z" fill="#29262E" stroke="#17141A" stroke-width="2.3" stroke-linejoin="round"/><path d="M 32 207 C 42 210, 47 219, 45 231" fill="none" stroke="#4B4554" stroke-width="1.6" stroke-linecap="round"/><path d="M 31 236 L 47 236 L 55.5 298 L 38 298 Z" fill="#2B2730" stroke="#17141A" stroke-width="2.2" stroke-linejoin="round"/><g id="joint-elbow-r" transform="rotate(2.8376553916987284 41 260)"><path d="M 35 258 L 51 258 L 63 324 L 46 328 Z" fill="#2B2730" stroke="#17141A" stroke-width="2.3" stroke-linejoin="round"/><path d="M 39 282 Q 47 285 55 280" fill="none" stroke="#18151C" stroke-width="1.7" stroke-linecap="round"/><path d="M 41 286 Q 48 289 55 284" fill="none" stroke="#494352" stroke-width="1.3" stroke-linecap="round"/><path d="M 43 317 L 67 313 L 72 338 L 41 342 Z" fill="#221F26" stroke="#17141A" stroke-width="2.3" stroke-linejoin="round"/><g stroke="#EAE6EE" stroke-width="1.5" stroke-linecap="round"><line x1="47" y1="317" x2="49" y2="326"/><line x1="54" y1="316" x2="56" y2="325"/><line x1="61" y1="315" x2="63" y2="324"/></g><g id="joint-wrist-r" transform="rotate(-3.3851870110815674 57 338)"><path d="M 48 337&#10;                           C 47 347, 47 353, 49 358&#10;                           C 50 364, 53 370, 56 370&#10;                           C 58 370, 58 365, 58 360&#10;                           C 60 367, 62 372, 65 371&#10;                           C 67 370, 66 363, 65 357&#10;                           C 67 362, 70 365, 71 363&#10;                           C 73 361, 70 354, 67 349&#10;                           C 65 345, 63 340, 61 336 Z" fill="url(#fs-glove-grad)" stroke="#231D24" stroke-width="2.1" stroke-linejoin="round"/><path d="M 49 348 C 50 356, 54 359, 59 356 C 57 351, 53 349, 49 348 Z" fill="#C4BBD0" opacity="0.6"/><path d="M 48 345 C 45 349, 45 355, 48 357 C 50 358, 51 354, 51 350" fill="#E5E0EA" stroke="#231D24" stroke-width="1.8" stroke-linecap="round"/><path d="M 57 353 L 58 363 M 62 351 L 65 360" fill="none" stroke="#231D24" stroke-width="1.45" stroke-linecap="round"/><path d="M 53 349 Q 57 348 61 349" fill="none" stroke="#B8AFC2" stroke-width="1.2" stroke-linecap="round"/></g></g></g><g class="cursor-pointer"><path d="M -29 206&#10;                       L 25 206&#10;                       C 36 220, 41 236, 37 251&#10;                       C 34 265, 29 280, 23 295&#10;                       Q -4 300 -31 295&#10;                       C -36 280, -40 265, -41 251&#10;                       C -42 236, -37 220, -29 206 Z" fill="url(#fs-corset-grad)" stroke="#1E1A22" stroke-width="2.5" stroke-linejoin="round"/><path d="M -29 206 C -37 220, -42 236, -41 251 C -40 265, -36 280, -31 295 L -23 296 C -27 280, -30 265, -31 251 C -32 236, -28 220, -23 206 Z" fill="#787B88" opacity="0.42"/><path d="M 25 206 C 36 220, 41 236, 37 251 C 34 265, 29 280, 23 295 L 16 296 C 21 280, 25 265, 27 251 C 29 236, 25 220, 20 206 Z" fill="#787B88" opacity="0.42"/><path d="M -16 210 C -26 232, -26 254, -17 294" fill="none" stroke="#373440" stroke-width="2.15" stroke-linecap="round"/><path d="M 10 210 C 20 232, 20 254, 11 294" fill="none" stroke="#373440" stroke-width="2.15" stroke-linecap="round"/><path d="M -14 212 C -23 232, -23 254, -15 292" fill="none" stroke="#636675" stroke-width="1.05" stroke-dasharray="2 3"/><path d="M 8 212 C 17 232, 17 254, 9 292" fill="none" stroke="#636675" stroke-width="1.05" stroke-dasharray="2 3"/><g transform="translate(0, 0.06276702031720197)"><path d="M -39 246&#10;                         C -28 263, -10 264, -3 252&#10;                         C 4 264, 22 263, 35 246&#10;                         C 34 258, 28 267, 18 271&#10;                         C 8 274, 0 268, -3 261&#10;                         C -6 268, -14 274, -24 271&#10;                         C -34 267, -39 258, -39 246 Z" fill="#5D606E" opacity="0.56"/><path d="M -38 242&#10;                         C -27 257, -10 258, -3 247&#10;                         C 4 258, 21 257, 34 242&#10;                         C 33 251, 25 259, 14 261&#10;                         C 5 262, 0 257, -3 251&#10;                         C -6 257, -11 262, -20 261&#10;                         C -31 259, -38 251, -38 242 Z" fill="#838694" opacity="0.48"/><path d="M -31 227 C -23 218, -11 219, -6 229 C -13 226, -23 226, -31 227 Z" fill="#F4F6FB" opacity="0.86"/><path d="M 1 229 C 6 219, 18 218, 27 227 C 19 226, 9 226, 1 229 Z" fill="#F4F6FB" opacity="0.86"/><path d="M -27 222 Q -18 217 -10 222" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.82"/><path d="M 5 222 Q 14 217 23 222" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.82"/><path d="M -36 247 C -25 260, -10 260, -4 250" fill="none" stroke="#2D2A36" stroke-width="1.75" stroke-linecap="round" opacity="0.78"/><path d="M 32 247 C 21 260, 6 260, 0 250" fill="none" stroke="#2D2A36" stroke-width="1.75" stroke-linecap="round" opacity="0.78"/><path d="M -3 228 L -3 250" fill="none" stroke="#282430" stroke-width="1.9" stroke-linecap="round" opacity="0.72"/></g><path d="M -27 276 Q -18 279 -12 275 M 6 275 Q 13 279 21 276" fill="none" stroke="#5F6270" stroke-width="1.45" stroke-linecap="round" opacity="0.72"/><line x1="-6" y1="216" x2="-6" y2="294" stroke="#7A7D88" stroke-width="1.2"/><line x1="-3" y1="216" x2="-3" y2="294" stroke="#3C3944" stroke-width="1.8"/><circle cx="-3" cy="253" r="2.4" fill="#231F27"/><circle cx="-3.7" cy="252.3" r="0.8" fill="#8C8996"/><circle cx="-3" cy="268" r="2.4" fill="#231F27"/><circle cx="-3.7" cy="267.3" r="0.8" fill="#8C8996"/><circle cx="-3" cy="282" r="2.4" fill="#231F27"/><circle cx="-3.7" cy="281.3" r="0.8" fill="#8C8996"/></g><g id="joint-shoulder-l" class="cursor-pointer" transform="rotate(-3.1834245208210277 -30 212)"><path d="M -25 202 C -46 204, -57 220, -53 242 L -32 244 Z" fill="#29262E" stroke="#17141A" stroke-width="2.3" stroke-linejoin="round"/><g stroke="#EAE6EE" stroke-width="1.6" stroke-linecap="round"><line x1="-43" y1="214" x2="-43" y2="224"/><line x1="-47" y1="218" x2="-39" y2="218"/></g><path d="M -51 236 L -35 236 L -40 298 L -56.5 298 Z" fill="#2B2730" stroke="#17141A" stroke-width="2.2" stroke-linejoin="round"/><g id="joint-elbow-l" transform="rotate(-6.725820806300296 -44 260)"><path d="M -55 258 L -39 258 L -43 328 L -60 324 Z" fill="#2B2730" stroke="#17141A" stroke-width="2.3" stroke-linejoin="round"/><path d="M -57 282 Q -49 285 -41 280" fill="none" stroke="#18151C" stroke-width="1.7" stroke-linecap="round"/><path d="M -57 286 Q -50 289 -42 284" fill="none" stroke="#494352" stroke-width="1.3" stroke-linecap="round"/><path d="M -64 313 L -39 317 L -37 342 L -68 338 Z" fill="#221F26" stroke="#17141A" stroke-width="2.3" stroke-linejoin="round"/><g stroke="#EAE6EE" stroke-width="1.5" stroke-linecap="round"><line x1="-60" y1="315" x2="-62" y2="324"/><line x1="-53" y1="316" x2="-55" y2="325"/><line x1="-46" y1="317" x2="-48" y2="326"/></g><g id="joint-wrist-l" transform="rotate(2.7088481100646353 -47 338)"><path d="M -58 336&#10;                           C -60 340, -62 345, -64 349&#10;                           C -67 354, -70 361, -68 363&#10;                           C -67 365, -64 362, -62 357&#10;                           C -63 363, -64 370, -62 371&#10;                           C -59 372, -57 367, -55 360&#10;                           C -55 365, -55 370, -53 370&#10;                           C -50 370, -47 364, -46 358&#10;                           C -44 353, -44 347, -45 337 Z" fill="url(#fs-glove-grad)" stroke="#231D24" stroke-width="2.1" stroke-linejoin="round"/><path d="M -46 348 C -47 356, -51 359, -56 356 C -54 351, -50 349, -46 348 Z" fill="#C4BBD0" opacity="0.6"/><path d="M -45 345 C -42 349, -42 355, -45 357 C -47 358, -48 354, -48 350" fill="#E5E0EA" stroke="#231D24" stroke-width="1.8" stroke-linecap="round"/><path d="M -54 353 L -55 363 M -59 351 L -62 360" fill="none" stroke="#231D24" stroke-width="1.45" stroke-linecap="round"/><path d="M -50 349 Q -54 348 -58 349" fill="none" stroke="#B8AFC2" stroke-width="1.2" stroke-linecap="round"/></g></g></g><g id="joint-neck" transform="rotate(0.023725933432521412 -3 200)"><rect x="-11" y="174" width="16" height="30" rx="4" fill="url(#fs-skin-grad)" stroke="#231D24" stroke-width="2.2"/><path d="M -10 176 L 4 176 L 4 186 Q -3 189 -10 186 Z" fill="#DDA7B4" opacity="0.65"/><path d="M -13 188 Q -3 192 7 188 L 9 204 Q -3 208 -15 204 Z" fill="#221F26" stroke="#141217" stroke-width="2.2"/><g stroke="#EAE6EE" stroke-width="1.4" stroke-linecap="round"><line x1="-9" y1="191" x2="-9" y2="197"/><line x1="-3" y1="192" x2="-3" y2="198"/><line x1="3" y1="191" x2="3" y2="197"/></g><path d="M -14 202 L -36 214 L -24 234 L -4 216 Z" fill="#26232B" stroke="#141217" stroke-width="2.2" stroke-linejoin="round"/><path d="M 8 202 L 32 214 L 20 234 L -2 216 Z" fill="#26232B" stroke="#141217" stroke-width="2.2" stroke-linejoin="round"/><path d="M -32 215 L -23 230 L -7 216" fill="none" stroke="#DCD8E2" stroke-width="1.3"/><path d="M 28 215 L 19 230 L 3 216" fill="none" stroke="#DCD8E2" stroke-width="1.3"/><g transform="translate(0, 0.030511745987528732)"><path d="M -5 210 L -23 202 L -20 220 Z" fill="#1D1A21" stroke="#110F14" stroke-width="2" stroke-linejoin="round"/><path d="M -1 210 L 17 202 L 14 220 Z" fill="#1D1A21" stroke="#110F14" stroke-width="2" stroke-linejoin="round"/><path d="M -7 214 L -15 233 L -8 230 L -4 216 Z" fill="#1D1A21" stroke="#110F14" stroke-width="1.8"/><path d="M 1 214 L 9 233 L 2 230 L -2 216 Z" fill="#1D1A21" stroke="#110F14" stroke-width="1.8"/><g id="collar-bell" class="cursor-pointer" transform="rotate(3.340182164425931 -3 208)"><circle cx="-3" cy="218" r="14" fill="transparent"/><path d="M -8 212&#10;                           C -8 206, 2 206, 2 212&#10;                           L 5 225&#10;                           Q -3 228 -11 225 Z" fill="#C8C6CE" stroke="#1D1A21" stroke-width="2" stroke-linejoin="round"/><path d="M -5 211 L -7 222" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><circle cx="-3" cy="227" r="2.4" fill="#7B7884" stroke="#1D1A21" stroke-width="1.5"/></g></g><g id="joint-head" transform="translate(0.026233206651985468, 0.026745301272404015) rotate(0.0762619288902474 -3 178)"><g id="layer-ears-horns" class="cursor-grab active:cursor-grabbing"><g transform="rotate(1.1759241431149556 -48 122)"><path d="M -46 112&#10;                       C -78 134, -106 184, -124 226&#10;                       C -130 240, -118 248, -106 238&#10;                       C -88 222, -68 184, -52 146 Z" fill="#F9C6D7" stroke="#231D24" stroke-width="2.4" stroke-linejoin="round"/><path d="M -56 132 C -78 158, -98 196, -112 226" fill="none" stroke="#E28BA9" stroke-width="2.2" stroke-linecap="round"/></g><g transform="rotate(-1.3448919084854045 46 122)"><path d="M 44 112&#10;                       C 78 136, 108 188, 126 230&#10;                       C 132 244, 118 252, 106 242&#10;                       C 86 224, 66 184, 50 146 Z" fill="#F9C6D7" stroke="#231D24" stroke-width="2.4" stroke-linejoin="round"/><path d="M 54 132 C 78 160, 98 198, 112 228" fill="none" stroke="#E28BA9" stroke-width="2.2" stroke-linecap="round"/><g transform="translate(95, 192) rotate(54)"><rect x="-11" y="-7" width="22" height="14" rx="2" fill="#37333D" stroke="#1C1920" stroke-width="2"/><circle cx="0" cy="-7" r="3" fill="#F9C6D7"/><line x1="-6" y1="-9" x2="-6" y2="-4" stroke="#EAE6EE" stroke-width="1.3"/><line x1="6" y1="-9" x2="6" y2="-4" stroke="#EAE6EE" stroke-width="1.3"/><line x1="-6" y1="4" x2="-6" y2="9" stroke="#EAE6EE" stroke-width="1.3"/><line x1="6" y1="4" x2="6" y2="9" stroke="#EAE6EE" stroke-width="1.3"/></g></g><path d="M -38 82&#10;                     C -54 68, -68 74, -74 96&#10;                     C -64 88, -52 90, -44 98 Z" fill="#35313B" stroke="#1A171E" stroke-width="2.4" stroke-linejoin="round"/><path d="M -52 75 Q -56 84 -52 92" fill="none" stroke="#5E5868" stroke-width="2.2"/><path d="M -62 79 Q -65 86 -62 92" fill="none" stroke="#5E5868" stroke-width="2"/><path d="M 36 82&#10;                     C 52 68, 66 74, 72 96&#10;                     C 62 88, 50 90, 42 98 Z" fill="#7D7887" stroke="#1A171E" stroke-width="2.4" stroke-linejoin="round"/><path d="M 50 75 Q 54 84 50 92" fill="none" stroke="#B4AFBF" stroke-width="2.4"/><path d="M 60 79 Q 63 86 60 92" fill="none" stroke="#B4AFBF" stroke-width="2.2"/></g><g id="layer-head-face" class="cursor-grab active:cursor-grabbing"><path d="M -42 114&#10;                     C -44 144, -36 168, -4 176&#10;                     C 28 168, 38 144, 38 114&#10;                     C 38 86, 18 74, -2 74&#10;                     C -24 74, -42 86, -42 114 Z" fill="#FBDFDA" stroke="#231D24" stroke-width="2.5" stroke-linejoin="round"/><path d="M -40 112&#10;                     C -38 128, -24 134, -3 134&#10;                     C 18 134, 34 128, 36 112&#10;                     L 36 96 L -40 96 Z" fill="#EDB3BB" opacity="0.8"/><path d="M -34 148 C -26 164, -14 171, -4 174 C -16 172, -29 166, -37 150 Z" fill="#F3C5D1" opacity="0.6"/><g id="facial-eyes"><g><ellipse cx="-20" cy="137" rx="9.5" ry="3.265599288443757" fill="#FFFFFF"/><path d="M -29 135.23440071155625 Q -20 133.73440071155625 -11 135.23440071155625 L -11 137.73440071155625 Q -20 136.23440071155625 -29 137.73440071155625 Z" fill="#D8CDD6"/><g transform="translate(0.09769785020197246, -0.2175921520331099)"><circle cx="-20" cy="137.5" r="6.4" fill="#1E1A23"/><circle cx="-20" cy="137.5" r="5.1000000000000005" fill="none" stroke="#474152" stroke-width="1.1"/><g stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"><line x1="-20" y1="133.2" x2="-20" y2="141.8"/><line x1="-23.8" y1="137.5" x2="-16.2" y2="137.5"/></g><circle cx="-23.2" cy="134.5" r="1.15" fill="#FFFFFF" opacity="0.9"/></g><path d="M -28 131.53440071155626 Q -20 129.23440071155625 -12 131.53440071155626" fill="none" stroke="#8A6C76" stroke-width="1.1" stroke-linecap="round"/><path d="M -31 135.23440071155625 Q -20 131.93440071155624 -9 135.23440071155625" fill="none" stroke="#1D1920" stroke-width="3.4" stroke-linecap="round"/><path d="M -30 134.73440071155625 L -34 132.53440071155626 M -28 133.73440071155625 L -31 131.33440071155624" fill="none" stroke="#1D1920" stroke-width="1.8" stroke-linecap="round"/><path d="M -28 139.46559928844374 Q -20 141.26559928844375 -12 139.46559928844374" fill="none" stroke="#231D24" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="18" cy="137" rx="9.5" ry="3.265599288443757" fill="#FFFFFF"/><path d="M 9 135.23440071155625 Q 18 133.73440071155625 27 135.23440071155625 L 27 137.73440071155625 Q 18 136.23440071155625 9 137.73440071155625 Z" fill="#D8CDD6"/><g transform="translate(0.09769785020197246, -0.2175921520331099)"><circle cx="18" cy="137.5" r="6.4" fill="#E82963"/><circle cx="18" cy="138.3" r="4.608" fill="#FF6694" opacity="0.55"/><circle cx="18" cy="137.5" r="2.8800000000000003" fill="#870E35"/><circle cx="15.4" cy="134.5" r="2" fill="#FFFFFF"/><circle cx="20.6" cy="140.2" r="1" fill="#FFD6E4"/></g><path d="M 10 131.53440071155626 Q 18 129.23440071155625 26 131.53440071155626" fill="none" stroke="#8A6C76" stroke-width="1.1" stroke-linecap="round"/><path d="M 7 135.23440071155625 Q 18 131.93440071155624 29 135.23440071155625" fill="none" stroke="#1D1920" stroke-width="3.4" stroke-linecap="round"/><path d="M 28 134.73440071155625 L 32 132.53440071155626 M 26 133.73440071155625 L 29 131.33440071155624" fill="none" stroke="#1D1920" stroke-width="1.8" stroke-linecap="round"/><path d="M 10 139.46559928844374 Q 18 141.26559928844375 26 139.46559928844374" fill="none" stroke="#231D24" stroke-width="1.5" stroke-linecap="round"/></g></g><g id="facial-eyebrows" fill="none" stroke="#231D24" stroke-width="2.2" stroke-linecap="round" transform="translate(0.024424462550493114, -0.09898394011396687)"><path d="M -28 124 Q -20 122 -12 124"/><path d="M 10 124 Q 18 122 26 124"/></g><circle cx="-2" cy="147" r="1.2" fill="#9E7682"/><g id="fx-lids"></g><g id="fx-brows"></g><g id="fx-blush"></g><g id="fx-mouth"></g><g id="facial-mouth"><path d="M -9 156 Q -1 161 8 155" fill="none" stroke="#231D24" stroke-width="2.3" stroke-linecap="round"/></g></g><g id="layer-front-hair" class="cursor-grab active:cursor-grabbing" transform="rotate(-0.03965561295419493 -2 84)"><path d="M -44 120&#10;                     C -38 134, -34 148, -28 166&#10;                     C -26 150, -24 134, -22 122&#10;                     C -18 136, -15 146, -12 151&#10;                     C -10 136, -8 124, -6 118&#10;                     C -2 132, 1 142, 4 148&#10;                     C 7 134, 9 124, 11 118&#10;                     C 15 134, 18 144, 21 151&#10;                     C 24 136, 26 126, 28 122&#10;                     C 30 140, 30 156, 26 172&#10;                     C 34 162, 40 148, 43 132&#10;                     L 42 108 L -44 108 Z" fill="#D998AC" opacity="0.28"/><path d="M -46 116&#10;                     C -50 84, -34 62, -14 58&#10;                     L -8 48 L -2 60 L 4 48 L 10 58&#10;                     C 30 62, 46 84, 44 116&#10;                     C 56 126, 62 146, 54 164&#10;                     C 48 156, 44 148, 40 140&#10;                     C 38 156, 32 168, 24 176&#10;                     C 26 158, 26 140, 22 124&#10;                     C 18 136, 14 144, 10 148&#10;                     C 10 134, 8 122, 4 114&#10;                     C 0 128, -4 138, -8 144&#10;                     C -10 130, -12 120, -14 112&#10;                     C -18 128, -22 140, -26 146&#10;                     C -28 132, -28 122, -30 116&#10;                     C -34 136, -34 156, -28 174&#10;                     C -38 166, -44 152, -46 138&#10;                     C -50 148, -54 156, -60 162&#10;                     C -66 144, -58 126, -46 116 Z" fill="url(#fs-hair-main)" stroke="#231D24" stroke-width="2.45" stroke-linejoin="round" stroke-linecap="round"/><path d="M -41 80 C -24 61, 20 61, 37 80 C 24 69, -22 69, -41 80 Z" fill="url(#fs-hair-shadow)"/><path d="M -30 116 C -26 130, -26 139, -26 146 C -21 139, -17 128, -14 112 L -16 106 L -29 108 Z&#10;                     M -14 112 C -11 126, -10 136, -8 144 C -4 136, 0 126, 4 114 L 1 106 L -12 106 Z&#10;                     M 4 114 C 7 128, 9 139, 10 148 C 14 142, 18 133, 22 124 L 19 110 L 6 108 Z&#10;                     M -45 118 C -44 136, -39 154, -28 174 C -33 156, -33 136, -30 116 Z&#10;                     M 42 118 C 41 136, 36 154, 24 176 C 28 156, 27 138, 22 124 Z" fill="#C4537F" opacity="0.5"/><g fill="none" stroke="#A83E69" stroke-width="1.35" stroke-linecap="round" opacity="0.84"><path d="M -22 70 C -25 92, -25 116, -26 142"/><path d="M -8 64 C -9 88, -9 114, -8 140"/><path d="M 16 70 C 19 92, 20 116, 19 140"/><path d="M -36 90 C -41 116, -39 144, -31 170"/><path d="M 34 90 C 38 116, 36 144, 27 172"/></g><g fill="none" stroke="#231D24" stroke-width="1.3" stroke-linecap="round" opacity="0.85"><path d="M -56 158 C -60 166, -61 173, -58 178"/><path d="M 52 160 C 56 168, 57 175, 54 180"/><path d="M -10 50 C -13 43, -17 40, -21 41"/><path d="M 6 50 C 9 43, 13 40, 17 41"/></g><path d="M 4 63&#10;                     C 10 82, 13 107, 11 134&#10;                     C 7 125, 5 113, 4 98&#10;                     C 2 84, 2 71, 4 63 Z" fill="#FFFFFF" stroke="#231D24" stroke-width="1.65" stroke-linejoin="round"/><path d="M 5.5 72 C 8.5 88, 9.5 104, 8.8 120" fill="none" stroke="#FFE6F0" stroke-width="1.1" stroke-linecap="round"/><g transform="rotate(-0.07931122590838986 -38 140)"><path d="M -44 134&#10;                       C -50 146, -51 158, -46 169&#10;                       C -42 178, -36 184, -29 189&#10;                       C -34 180, -35 170, -33 160&#10;                       C -31 151, -32 143, -35 137 Z" fill="url(#fs-hair-lock-inner)" stroke="#231D24" stroke-width="2.05" stroke-linejoin="round" stroke-linecap="round"/><path d="M -42 142 C -45 154, -43 166, -37 176" fill="none" stroke="#FFFFFF" stroke-width="1.55" stroke-linecap="round" opacity="0.9"/><path d="M -37 156 C -35 167, -33 177, -30 186" fill="none" stroke="#CF6790" stroke-width="1.15" stroke-linecap="round" opacity="0.65"/></g><g transform="rotate(0.07931122590838986 34 140)"><path d="M 40 134&#10;                       C 46 146, 47 158, 42 169&#10;                       C 38 178, 32 184, 25 189&#10;                       C 30 180, 31 170, 29 160&#10;                       C 27 151, 28 143, 31 137 Z" fill="url(#fs-hair-lock-inner)" stroke="#231D24" stroke-width="2.05" stroke-linejoin="round" stroke-linecap="round"/><path d="M 38 142 C 41 154, 39 166, 33 176" fill="none" stroke="#FFFFFF" stroke-width="1.55" stroke-linecap="round" opacity="0.9"/><path d="M 33 156 C 31 167, 29 177, 26 186" fill="none" stroke="#CF6790" stroke-width="1.15" stroke-linecap="round" opacity="0.65"/></g><g fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" opacity="0.95"><path d="M -32 91 Q -22 85 -13 90"/><path d="M -8 88 Q -3 85.5 1 88"/><path d="M 14 90 Q 23 85 32 91"/></g><g fill="none" stroke="#FFF4F8" stroke-width="1.5" stroke-linecap="round" opacity="0.85"><path d="M -29 96 Q -21 92 -15 95.5"/><path d="M 16 95.5 Q 22 92 29 96"/></g><path d="M -24 64 Q -2 58 20 64" fill="none" stroke="#FFEBF3" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/></g><g id="fx-top"></g><g id="fx-hearts"></g><g id="hit"><ellipse data-zone="head" cx="-2" cy="86" rx="52" ry="36"/><ellipse data-zone="face" cx="-2" cy="152" rx="46" ry="30"/></g></g></g></g></g></g></svg>
+</div>
+<div class="controls">
+  <label class="ctrl">Состояние персонажа
+    <select id="stateSel" class="ctrl-item">
+      <option value="idle">Idle · Спокойная стойка</option>
+      <option value="happySway">Happy Playful Sway · Игривое покачивание</option>
+      <option value="playful">Playful · Игривое настроение</option>
+      <option value="lookAround">Look Around · Осматривается</option>
+      <option value="shy">Shy · Смущение</option>
+      <option value="excited">Excited · Восторг</option>
+      <option value="wave">Wave · Приветствие рукой</option>
+      <option value="blink">Blink · Моргание</option>
+      <option value="happy">Happy · Радость</option>
+      <option value="evil">Evil Smile · Зловещая улыбка</option>
+      <option value="angry">Angry · Злость</option>
+      <option value="sad">Sad · Грусть</option>
+      <option value="curious">Curious · Любопытство</option>
+      <option value="surprised">Surprised · Удивление</option>
+    </select>
+  </label>
+  <label class="ctrl">Скорость: <span id="spdVal">1.0x</span>
+    <input id="spdRange" class="ctrl-item" type="range" min="0.2" max="2.2" step="0.1" value="1.0" />
+  </label>
+  <label class="ctrl">Физика пружин: <span id="phyVal">1.0x</span>
+    <input id="phyRange" class="ctrl-item" type="range" min="0" max="2.0" step="0.1" value="1.0" />
+  </label>
+  <label class="ctrl">Чувствительность поглаживания: <span id="sensVal">1.0x</span>
+    <input id="sensRange" class="ctrl-item" type="range" min="0.2" max="2.0" step="0.1" value="1.0" />
+  </label>
+  <label class="ctrl">Задержка возврата: <span id="retVal">1.2 сек</span>
+    <input id="retRange" class="ctrl-item" type="range" min="0.3" max="3.5" step="0.1" value="1.2" />
+  </label>
+  <div class="btns">
+    <button class="btn-item primary" id="playBtn">Pause</button>
+    <button class="btn-item" id="resetBtn">Reset</button>
+    <button class="btn-item" id="fsBtn">Fullscreen</button>
+    <button class="btn-item" id="svgBtn">Export SVG</button>
+    <button class="btn-item" id="zonesBtn">Зоны касания</button>
+  </div>
+</div>
+<script>
+(function(){
+  const stage = document.getElementById('stage');
+  const svg = stage.querySelector('svg');
+  const stateSel = document.getElementById('stateSel');
+  const spdRange = document.getElementById('spdRange');
+  const phyRange = document.getElementById('phyRange');
+  const sensRange = document.getElementById('sensRange');
+  const retRange = document.getElementById('retRange');
+  const spdVal = document.getElementById('spdVal');
+  const phyVal = document.getElementById('phyVal');
+  const sensVal = document.getElementById('sensVal');
+  const retVal = document.getElementById('retVal');
+  const playBtn = document.getElementById('playBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const fsBtn = document.getElementById('fsBtn');
+  const svgBtn = document.getElementById('svgBtn');
+  const statusChip = document.getElementById('statusChip');
+  const touchChip = document.getElementById('touchChip');
+
+  let playing = true, speed = 1.0, phys = 1.0, patSens = 1.0, retDelay = 1.2, state = 'idle', t = 0, last = null;
+  let px = 0, py = 0, rxTimer = 0, blinkTimer = 2.4, blinkPhase = 0;
+
+  const jPelvis = svg.querySelector('#joint-pelvis');
+  const jTorso = svg.querySelector('#joint-torso');
+  const jNeck = svg.querySelector('#joint-neck');
+  const jHead = svg.querySelector('#joint-head');
+  const jShoulderL = svg.querySelector('#joint-shoulder-l');
+  const jElbowL = svg.querySelector('#joint-elbow-l');
+  const jWristL = svg.querySelector('#joint-wrist-l');
+  const jShoulderR = svg.querySelector('#joint-shoulder-r');
+  const jElbowR = svg.querySelector('#joint-elbow-r');
+  const jWristR = svg.querySelector('#joint-wrist-r');
+  const jHipL = svg.querySelector('#joint-hip-l');
+  const jKneeL = svg.querySelector('#joint-knee-l');
+  const jAnkleL = svg.querySelector('#joint-ankle-l');
+  const jHipR = svg.querySelector('#joint-hip-r');
+  const jKneeR = svg.querySelector('#joint-knee-r');
+  const jAnkleR = svg.querySelector('#joint-ankle-r');
+  const jTail = svg.querySelector('#anim-tail-group');
+  const jSkirt = svg.querySelector('#anim-skirt-group');
+  const jBackHair = svg.querySelector('#anim-back-hair');
+  const jFrontHair = svg.querySelector('#layer-front-hair');
+  const jEarsHorns = svg.querySelector('#layer-ears-horns');
+  const jEyes = svg.querySelector('#facial-eyes');
+  const jHeadFace = svg.querySelector('#layer-head-face');
+
+  function step(s, target, k, d, dt){
+    const v = (s.v + (target - s.p) * k * dt) * Math.exp(-d * dt);
+    return { p: s.p + v * dt, v };
+  }
+  const sp = {
+    px:{p:0,v:0}, py:{p:0,v:0}, pt:{p:0,v:0}, tt:{p:0,v:0}, nt:{p:0,v:0}, hr:{p:0,v:0}, hx:{p:0,v:0},
+    sl:{p:0,v:0}, el:{p:0,v:0}, wl:{p:0,v:0}, sr:{p:0,v:0}, er:{p:0,v:0}, wr:{p:0,v:0},
+    hl:{p:0,v:0}, kl:{p:0,v:0}, al:{p:0,v:0}, hrL:{p:0,v:0}, kr:{p:0,v:0}, ar:{p:0,v:0},
+    tail:{p:0,v:0}, skirt:{p:0,v:0}, hair:{p:0,v:0}, bangs:{p:0,v:0}, ears:{p:0,v:0}
+  };
+
+  let strokeDown = false, strokeCand = null, strokeZone = null, strokeLastX = 0, strokeLastY = 0, strokeDist = 0, strokeWarmth = 0, strokeDirX = 0;
+  let strokeHoldTimer = 0, strokeDecayStart = 0;
+  const bellEl = svg.querySelector('#collar-bell');
+  if (bellEl) {
+    bellEl.addEventListener('pointerdown', e => {
+      e.stopPropagation();
+      touchChip.textContent = 'Колокольчик на банте · Покачивание (Динь-динь~)';
+      rxTimer = 1.25;
+    });
+  }
+  function partAt(e){
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    if (!el || !el.closest) return null;
+    const m = [['[data-zone]','z'],['#layer-ears-horns','ears'],['#layer-front-hair','bangs'],['#layer-head-face','bangs'],['#joint-shoulder-l','arm'],['#joint-shoulder-r','arm'],['#bodice-core','corset'],['#anim-skirt-group','skirt'],['#anim-tail-group','tail'],['#layer-legs','legs'],['#anim-back-hair','hair']];
+    for (const [q,n] of m){ const h = el.closest(q); if (h) return n === 'z' ? h.dataset.zone : n; }
+    return null;
+  }
+  function getStrokeZone(e){ const p = partAt(e); return (p === 'head' || p === 'face') ? p : null; }
+  const corsetEl = svg.querySelector('#anim-bodice-group > g.cursor-pointer:not([id])'); if (corsetEl) corsetEl.id = 'bodice-core';
+  const R = {
+    ears:()=>{ sp.ears.v += 110; sp.hair.v -= 30; return ['Ушки · Подёргивание','shy']; },
+    bangs:()=>{ sp.hair.v -= 80; sp.ears.v += 40; return ['Реакция: Пряди волос','curious']; },
+    hair:()=>{ sp.hair.v -= 90; sp.ears.v += 30; return ['Реакция: Длинные волосы','curious']; },
+    arm:()=>{ sp.py.v -= 30; sp.sl.v -= 90; sp.el.v -= 120; sp.sr.v += 90; sp.er.v += 110; return ['Руки · Лёгкое касание','surprised']; },
+    corset:()=>{ sp.py.v -= 45; sp.tt.v += 40; sp.skirt.v += 60; return ['Корсет · Вздрогнула','shy']; },
+    skirt:()=>{ sp.skirt.v += 140; return ['Юбка · Колыхание','surprised']; },
+    tail:()=>{ sp.tail.v += 130; return ['Хвост · Волновой импульс','playful']; },
+    legs:()=>{ sp.px.v += 25; sp.skirt.v += 40; return ['Ножки · Переступает','surprised']; }
+  };
+
+  stage.addEventListener('pointermove', e => {
+    const r = stage.getBoundingClientRect();
+    px = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width*0.5)/(r.width*0.45)));
+    py = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height*0.25)/(r.height*0.45)));
+    if (!strokeDown) return;
+    const dx = e.clientX - strokeLastX, dy = e.clientY - strokeLastY;
+    const stepD = Math.hypot(dx, dy);
+    strokeLastX = e.clientX; strokeLastY = e.clientY;
+    strokeDirX = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width*0.5)/(r.width*0.14)));
+    const z = getStrokeZone(e) || strokeCand;
+    if (!z) return;
+    strokeDist += stepD;
+    const actDist = Math.max(6, Math.min(42, 28 - patSens * 11));
+    if (strokeDist >= actDist) {
+      strokeZone = z; strokeCand = z; strokeHoldTimer = retDelay;
+      if (z === 'head') {
+        sp.hr.v += dx * 0.8; sp.ears.v += stepD * 0.9;
+        touchChip.textContent = 'Макушка · Ласковое поглаживание (Блаженство)';
+      } else {
+        sp.hr.v += dx * 0.7; sp.hx.v += dx * 0.4;
+        touchChip.textContent = 'Лицо и щёчки · Нежное поглаживание (Смущение)';
+      }
+    }
+  });
+  stage.addEventListener('pointerdown', e => {
+    const r = stage.getBoundingClientRect();
+    px = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width*0.5)/(r.width*0.45)));
+    py = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height*0.25)/(r.height*0.45)));
+    const z = getStrokeZone(e);
+    if (z) {
+      strokeDown = true; strokeCand = z; strokeLastX = e.clientX; strokeLastY = e.clientY; strokeDist = 0;
+      strokeDirX = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width*0.5)/(r.width*0.14)));
+      return;
+    }
+    const p = partAt(e);
+    if (p && R[p]) { const o = R[p](); touchChip.textContent = o[0]; flashFace = o[1]; flashT = 0.9; }
+    rxTimer = 1.6;
+  });
+  function endStroke(){ strokeDown = false; strokeCand = null; strokeDist = 0; }
+  stage.addEventListener('pointerup', endStroke);
+  stage.addEventListener('pointercancel', endStroke);
+  stage.addEventListener('pointerleave', endStroke);
+
+  stateSel.addEventListener('change', () => { state = stateSel.value; statusChip.textContent = 'FEMME SOULE · ' + state.toUpperCase(); });
+  spdRange.addEventListener('input', () => { speed = parseFloat(spdRange.value); spdVal.textContent = speed.toFixed(1) + 'x'; });
+  phyRange.addEventListener('input', () => { phys = parseFloat(phyRange.value); phyVal.textContent = phys.toFixed(1) + 'x'; });
+  sensRange.addEventListener('input', () => { patSens = parseFloat(sensRange.value); sensVal.textContent = patSens.toFixed(1) + 'x'; });
+  retRange.addEventListener('input', () => { retDelay = parseFloat(retRange.value); retVal.textContent = retDelay.toFixed(1) + ' сек'; });
+  playBtn.addEventListener('click', () => { playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play'; });
+  resetBtn.addEventListener('click', () => {
+    state = 'idle'; stateSel.value = 'idle'; speed = 1; spdRange.value = '1'; spdVal.textContent = '1.0x';
+    phys = 1; phyRange.value = '1'; phyVal.textContent = '1.0x';
+    patSens = 1; sensRange.value = '1'; sensVal.textContent = '1.0x';
+    retDelay = 1.2; retRange.value = '1.2'; retVal.textContent = '1.2 сек';
+    Object.values(sp).forEach(o => { o.p = 0; o.v = 0; });
+    statusChip.textContent = 'FEMME SOULE · IDLE';
+  });
+  fsBtn.addEventListener('click', () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen().catch(()=>{}); });
+  svgBtn.addEventListener('click', () => {
+    const c = svg.cloneNode(true); c.querySelectorAll('#hit').forEach(n => n.remove()); const xml = new XMLSerializer().serializeToString(c);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([xml], {type:'image/svg+xml'}));
+    a.download = 'FEMME_SOULE_FULL_' + state + '.svg';
+    a.click();
+  });
+
+  document.getElementById('zonesBtn').addEventListener('click', () => svg.classList.toggle('dbg'));
+
+  const $ = id => svg.querySelector('#' + id), SKIN = '#FBDFDA', INK = '#231D24';
+  $('facial-mouth').style.display = 'none'; $('facial-eyebrows').style.display = 'none';
+  $('facial-eyes').innerHTML =
+    '<clipPath id="eclip"><ellipse cx="-20" cy="137.5" rx="10.5" ry="9.2"/><ellipse cx="18" cy="137.5" rx="10.5" ry="9.2"/></clipPath>' +
+    '<ellipse cx="-20" cy="146" rx="11" ry="2.6" fill="#B8708A" opacity=".3"/><ellipse cx="18" cy="146" rx="11" ry="2.6" fill="#B8708A" opacity=".3"/>' +
+    '<ellipse cx="-20" cy="137.5" rx="10.5" ry="9.2" fill="#FFFFFF"/><ellipse cx="18" cy="137.5" rx="10.5" ry="9.2" fill="#FFFFFF"/>' +
+    '<g clip-path="url(#eclip)"><g id="eye-iris">' +
+      '<circle cx="-20" cy="138" r="8.2" fill="#17131C"/><circle cx="-20" cy="138" r="6.7" fill="none" stroke="#3B3547" stroke-width="1"/>' +
+      '<path d="M-20 132.3V143.7M-25.7 138H-14.3" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/><circle cx="-23.3" cy="134.2" r="1.3" fill="#FFFFFF" opacity=".9"/>' +
+      '<circle cx="18" cy="138" r="8.2" fill="#E82963"/><circle cx="18" cy="140.2" r="5.6" fill="#FF6694" opacity=".6"/><circle cx="18" cy="138" r="3.2" fill="#870E35"/>' +
+      '<circle cx="14.6" cy="134.2" r="2.5" fill="#FFFFFF"/><circle cx="21.6" cy="141.8" r="1.2" fill="#FFD6E4"/>' +
+    '</g></g>' +
+    '<path d="M -31.5 136Q-20 126.5-8.5 136M 6.5 136Q18 126.5 29.5 136" fill="none" stroke="#1D1920" stroke-width="3.4" stroke-linecap="round"/>' +
+    '<path d="M -31 135L-34.5 132.5M 29 135L33 132.5" fill="none" stroke="#1D1920" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M -29 144.5Q-20 148.5-11 144.5M 9 144.5Q18 148.5 27 144.5" fill="none" stroke="#231D24" stroke-width="1.3" stroke-linecap="round"/>';
+  const irisEl = $('eye-iris');
+  const fLid = $('fx-lids'), fBr = $('fx-brows'), fBl = $('fx-blush'), fMo = $('fx-mouth'), fTop = $('fx-top');
+  const P = (d,w=2.4,c=INK) => '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  const HT = (x,y,k) => '<path transform="translate('+x+' '+y+') scale('+k+')" d="M0 4C-7 -1-5 -7 0 -3C5 -7 7 -1 0 4Z" fill="#FF4F87" stroke="'+INK+'" stroke-width="1.1"/>';
+  const ST = (x,y,k) => '<path transform="translate('+x+' '+y+') scale('+k+')" d="M0 -6Q1 -1 6 0Q1 1 0 6Q-1 1 -6 0Q-1 -1 0 -6Z" fill="#FFD76A" stroke="'+INK+'" stroke-width="1"/>';
+  const blush = (a,h,k=1) => '<ellipse cx="-28" cy="149" rx="'+(8.5*k)+'" ry="'+(4.6*k)+'" fill="'+(a>=.9?'#FF2E73':'#FF5F93')+'" opacity="'+a+'"/><ellipse cx="25" cy="149" rx="'+(8.5*k)+'" ry="'+(4.6*k)+'" fill="'+(a>=.9?'#FF2E73':'#FF5F93')+'" opacity="'+a+'"/>' + (h ? P('M -33 146l3 5M -29 145l3 5M -25 146l3 5M 20 146l3 5M 24 145l3 5M 28 146l3 5',1.3,'#E23C74') : '');
+  const TEARS = '<path d="M -27 144Q-30 152-26 156Q-22 152-27 144Z M 25 144Q22 152 26 156Q30 152 25 144Z" fill="#9ADBFF" stroke="'+INK+'" stroke-width="1.2"/>';
+  const cov = '<rect x="-36" y="127" width="30" height="21" fill="'+SKIN+'"/><rect x="4" y="127" width="31" height="21" fill="'+SKIN+'"/>';
+  const LID = {
+    hap: cov + P('M -29 139Q-20 130-11 139M 9 139Q18 130 27 139',2.6),
+    rel: cov + P('M -29 135Q-20 141-11 135M 9 135Q18 141 27 135',2.4) + P('M -30 136l-3 2M 28 136l3 2',1.6),
+    sq: cov + P('M -29 131L-14 137L-29 143M 27 131L12 137L27 143',2.5),
+    wink: '<rect x="-36" y="127" width="30" height="21" fill="'+SKIN+'"/>' + P('M -29 139Q-20 130-11 139',2.6),
+    ang: '<path d="M -34 127H-8V137L-34 130Z M 36 127H6V137L36 130Z" fill="'+SKIN+'"/>' + P('M -33 130L-9 137M 35 130L7 137',2.6),
+    evil: '<path d="M -34 127H-8V135L-34 132Z M 36 127H6V135L36 132Z" fill="'+SKIN+'"/>' + P('M -33 132L-9 135M 35 132L7 135',2.6),
+    sad: '<path d="M -34 127H-8V131L-34 138Z M 36 127H6V131L36 138Z" fill="'+SKIN+'"/>' + P('M -33 138L-9 131M 35 138L7 131',2.4),
+    half: '<path d="M -34 127H-6V134Q-20 132-34 134Z M 4 127H36V134Q18 132 4 134Z" fill="'+SKIN+'"/>' + P('M -31 134Q-20 131.5-9 134M 9 134Q18 131.5 29 134',2.6)
+  };
+  const BR = {
+    n:['M -28 124Q-20 122-12 124','M 10 124Q18 122 26 124'], up:['M -28 117Q-20 112-12 117','M 10 117Q18 112 26 117'],
+    ang:['M -30 120L-11 127','M 27 120L8 127'], sad:['M -29 127Q-20 124-12 119','M 10 119Q18 124 27 127'],
+    cur:['M -28 124Q-20 122-12 124','M 10 117Q18 112 26 118'], hap:['M -28 121Q-20 117-12 121','M 10 121Q18 117 26 121'],
+    evil:['M -30 121L-11 126','M 10 125Q19 118 28 122']
+  };
+  const M = {
+    smile: P('M -9 155Q-1 161 7 155',2.3), dot: P('M -7 156Q-2 159 4 156',2.2),
+    cat3: P('M -13 154Q-7.5 164-2 154Q3.5 164 9 154',3) + '<path d="M -11 156Q-7.5 161-4 156Z M 0 156Q3.5 161 7 156Z" fill="#FF8DB3" opacity=".8"/>',
+    cat: P('M -8 155Q-5 160.5-2 155Q1 160.5 4 155',2.2),
+    open: '<path d="M -10 153Q-2 169 7 153Z" fill="#8E2E4F" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/><path d="M -5 161Q-2 158 2 161Q-2 165-5 161Z" fill="#FF7FA6"/>',
+    tongue: P('M -9 154Q-2 161 6 154',2.3) + '<path d="M -3 158.2Q0 168 4 158.8Z" fill="#FF7FA6" stroke="'+INK+'" stroke-width="1.5"/>',
+    grin: '<path d="M -13 153Q-2 167 10 152Q-2 157-13 153Z" fill="#8E2E4F" stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"/><path d="M -8 154.5l2.4 4.4l2.4-3.6Z M 3 155l2.4 4.4l2.4-4.6Z" fill="#fff" stroke="'+INK+'" stroke-width="1"/>',
+    zig: P('M -10 159L-6 156.5L-2 159.5L2 156.5L6 159.5L9 157',2),
+    wob: P('M -9 160Q-6 156-3 160Q0 156 3 160Q5 157 7 160',2),
+    gasp: '<ellipse cx="-2" cy="159" rx="3.6" ry="5" fill="#7A2A40" stroke="'+INK+'" stroke-width="2"/>'
+  };
+  const TOP = {
+    star: ST(-52,86,1.1) + ST(50,84,.9), hearts: HT(-50,92,1.2) + HT(46,96,1),
+    sweat: '<path d="M 47 100Q41 110 47 114Q53 110 47 100Z" fill="#BFE7FF" stroke="'+INK+'" stroke-width="1.2"/>',
+    vein: P('M 36 88Q40 92 44 88M 36 96Q40 92 44 96',2,'#E02A4B'),
+    q: '<text x="46" y="96" font-size="20" font-weight="800" fill="'+INK+'" font-family="system-ui">?</text>', bang: P('M 46 82v12M 46 99v2',3)
+  };
+  const X = {
+    idle:{b:'n',m:'cat',l:'',bl:.2}, happySway:{b:'hap',m:'open',l:'hap',bl:.4,top:'star'},
+    playful:{b:'hap',m:'tongue',l:'wink',bl:.3,top:'star'}, lookAround:{b:'n',m:'cat',l:''},
+    shy:{b:'sad',m:'cat',l:'half',bl:.9,bs:1.2,h:1,g:[-2.4,2.6],top:'sweat'}, excited:{b:'up',m:'open',l:'sq',bl:.45,top:'star'},
+    wave:{b:'hap',m:'cat',l:'',bl:.25}, blink:{b:'n',m:'cat',l:'rel',bl:.2}, happy:{b:'hap',m:'open',l:'hap',bl:.4,top:'star'},
+    evil:{b:'evil',m:'grin',l:'evil'}, angry:{b:'ang',m:'zig',l:'ang',top:'vein'}, sad:{b:'sad',m:'wob',l:'sad',tear:1},
+    curious:{b:'cur',m:'dot',l:'',g:[3,-1.5],top:'q'}, surprised:{b:'up',m:'gasp',l:'',sy:1.3,top:'bang'},
+    headpat:{b:'hap',m:'cat3',l:'sq',bl:.75,bs:1.1}, facerub:{b:'sad',m:'cat',l:'rel',bl:1,bs:1.3,h:1,top:'sweat'}
+  };
+  let fk = '', face = X.idle, flashT = 0, flashFace = 'surprised';
+  function setFace(k){
+    if (k === fk) return; fk = k; const x = X[k] || X.idle; face = x;
+    fLid.innerHTML = LID[x.l] || ''; fBr.innerHTML = P(BR[x.b][0],2.2) + P(BR[x.b][1],2.2);
+    fMo.innerHTML = M[x.m]; fBl.innerHTML = (x.bl ? blush(x.bl, x.h, x.bs || 1) : '') + (x.tear ? TEARS : ''); fTop.innerHTML = TOP[x.top] || '';
+  }
+
+
+  const mx = (sd,x) => sd > 0 ? x : -4 - x;
+  const poly = (sd,pts) => pts.map((p,i) => (i ? 'L' : 'M') + mx(sd,p[0]) + ' ' + p[1]).join('') + 'Z';
+  function buildArm(sd){
+    const el = $(sd > 0 ? 'joint-elbow-r' : 'joint-elbow-l'), wr = $(sd > 0 ? 'joint-wrist-r' : 'joint-wrist-l');
+    [...el.children].forEach(c => { if (c !== wr) c.remove(); });
+    wr.insertAdjacentHTML('beforebegin',
+      '<path d="'+poly(sd,[[38,288],[55,288],[60,366],[44,370]])+'" fill="#2B2730" stroke="#17141A" stroke-width="2.3" stroke-linejoin="round"/>' +
+      '<path d="M '+mx(sd,41)+' 296Q'+mx(sd,48)+' 299 '+mx(sd,55)+' 295M '+mx(sd,43)+' 301Q'+mx(sd,49)+' 304 '+mx(sd,55)+' 300" fill="none" stroke="#494352" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<path d="'+poly(sd,[[40,356],[64,352],[68,378],[37,382]])+'" fill="#221F26" stroke="#17141A" stroke-width="2.3" stroke-linejoin="round"/>' +
+      '<path d="M '+mx(sd,47)+' 357L'+mx(sd,49)+' 366M '+mx(sd,54)+' 356L'+mx(sd,56)+' 365M '+mx(sd,61)+' 355L'+mx(sd,63)+' 364" stroke="#EAE6EE" stroke-width="1.5" stroke-linecap="round"/>');
+  }
+  const HP = {
+    relax:{f:['M -5 14Q-6 24-4.5 32','M -1.5 15Q-2 27-1 36','M 2 14Q3 25 3.6 34','M 5.2 13Q7 21 6.8 28'],t:'M -7 5Q-11.5 13-9.5 21'},
+    open:{f:['M -5 14L-8.5 32','M -1.5 15L-2.8 37','M 2 14L4 35.5','M 5 13L9.5 28'],t:'M -7 5L-14.5 18'},
+    curl:{f:['M -5 14Q-8 21-4 27','M -1.5 15Q-4 24 0 30','M 2 14Q-1 22 3 28','M 5 13Q3 19 6 24'],t:'M -7 5Q-9 11-4 15'},
+    claw:{f:['M -5 14Q-7 22-3 31','M -1.5 15Q-3 26 1.5 36','M 2 14Q2 24 6 33','M 5 13Q7 20 9 26'],t:'M -7 5Q-13 12-9 20'},
+    fist:{f:[],t:''}
+  };
+  const GC = '#EEE8F3', GS = '#B9AFC6';
+  const cap = (d,w) => '<path d="'+d+'" fill="none" stroke="'+INK+'" stroke-width="'+(w+2.6)+'" stroke-linecap="round" stroke-linejoin="round"/><path d="'+d.replace(/^M ?(-?[\d.]+) ?(-?[\d.]+)/,'M$1 9L$1 $2')+'" fill="none" stroke="'+GC+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  function handSvg(pose){
+    const h = HP[pose] || HP.relax, W = [4,4.2,4,3.4];
+    if (pose === 'fist') return '<path d="M -9 -2C-11 8-10.5 19-6 25Q0 29.5 7 25C10.5 19 10.5 8 8.5 -2Z" fill="'+GC+'" stroke="'+INK+'" stroke-width="2.1" stroke-linejoin="round"/><path d="M 2 -2C6 6 7 16 6 25Q9 23 7 25C10.5 19 10.5 8 8.5 -2Z" fill="'+GS+'" opacity=".5"/>' + P('M -4 17L-3.5 25M 0.5 18L0.5 26.5M 4.5 17L4 25',1.3,'#7E7590') + cap('M -8.5 11Q-2 21 5.5 15',4.4);
+    return cap(h.t,4.4) + h.f.map((d,i) => cap(d,W[i])).reverse().join('') +
+      '<path d="M -8.5 -2C-9.5 5-9.5 11-8 16Q0 19.5 8 16C9.5 11 9.5 5 8.5 -2Z" fill="'+GC+'"/>' +
+      P('M -8.5 -2C-9.5 5-9.5 11-8 16M 8.5 -2C9.5 5 9.5 11 8 16',2.1) +
+      '<path d="M 2 -1C6 5 6.5 11 5.5 17Q7.5 16.5 8 16C9.5 11 9.5 5 8.5 -2Z" fill="'+GS+'" opacity=".5"/>' + P('M -3 2V9M 1 2V9M 5 2V9',1,'#9A91AA');
+  }
+  function setHands(l,r){
+    $('joint-wrist-l').innerHTML = '<g transform="translate(-56.5 380) scale(-1 1)">' + handSvg(l) + '</g>';
+    $('joint-wrist-r').innerHTML = '<g transform="translate(52.5 380)">' + handSvg(r) + '</g>';
+  }
+  const HS = { idle:['relax','relax'], happySway:['open','open'], playful:['open','relax'], lookAround:['relax','relax'], shy:['curl','curl'], excited:['open','open'], wave:['open','relax'], blink:['relax','relax'], happy:['open','open'], evil:['claw','claw'], angry:['fist','fist'], sad:['curl','curl'], curious:['curl','relax'], surprised:['open','open'], pat:['open','open'], rub:['curl','curl'] };
+  let hk = ''; buildArm(1); buildArm(-1); setHands('relax','relax');
+  const fHe = $('fx-hearts'), hearts = []; let heartT = 0;
+  function updHearts(dt){
+    if (strokeZone && strokeWarmth > 0.05) {
+      heartT -= dt;
+      if (heartT <= 0) {
+        heartT = 0.15;
+        const h = document.createElementNS('http://www.w3.org/2000/svg','path'), side = Math.random() < .5 ? -1 : 1, hd = strokeZone === 'head';
+        h.setAttribute('d','M0 4C-7 -1-5 -7 0 -3C5 -7 7 -1 0 4Z'); h.setAttribute('fill', Math.random() < .5 ? '#FF4F87' : '#FF93B8');
+        h.setAttribute('stroke', INK); h.setAttribute('stroke-width','1'); fHe.appendChild(h);
+        hearts.push({e:h, a:0, s:1.1 + Math.random()*0.9, vx:(hd ? (Math.random()-.5)*16 : side*10),
+          x: hd ? -40 + Math.random()*80 : side*(50 + Math.random()*18), y: hd ? 60 + Math.random()*10 : 128 + Math.random()*22});
+      }
+    }
+    for (let i = hearts.length - 1; i >= 0; i--) {
+      const o = hearts[i]; o.a += dt; o.y -= 26*dt; o.x += o.vx*dt + Math.sin(o.a*6)*0.35;
+      o.e.setAttribute('transform','translate('+o.x.toFixed(1)+' '+o.y.toFixed(1)+') scale('+(o.s*(0.6+Math.min(o.a,0.35))).toFixed(2)+')');
+      o.e.setAttribute('opacity', (Math.min(1,o.a*6)*Math.max(0,1-o.a/1.5)).toFixed(2));
+      if (o.a > 1.5) { o.e.remove(); hearts.splice(i,1); }
+    }
+    fBl.setAttribute('opacity', (strokeZone ? 0.7 + 0.3*strokeWarmth : 1).toFixed(2));
+  }
+  function loop(now){
+    if (last === null) last = now;
+    const dt = Math.min(0.05, (now - last)/1000) * (playing ? speed : 0);
+    last = now;
+    if (dt > 0){
+      t += dt;
+      if (strokeZone && strokeDown) {
+        strokeWarmth = Math.min(1, strokeWarmth + dt * (2.6 + patSens * 1.4));
+        strokeHoldTimer = retDelay;
+        strokeDecayStart = strokeWarmth;
+      } else if (strokeZone && (strokeHoldTimer > 0 || strokeWarmth > 0)) {
+        if (strokeHoldTimer > 0) {
+          strokeHoldTimer = Math.max(0, strokeHoldTimer - dt);
+          strokeWarmth = Math.max(0, strokeDecayStart * Math.pow(strokeHoldTimer / Math.max(0.3, retDelay), 0.72));
+        } else {
+          strokeWarmth = Math.max(0, strokeWarmth - dt * 2.8);
+        }
+        if (strokeHoldTimer === 0 && strokeWarmth === 0) {
+          strokeZone = null;
+          touchChip.textContent = 'Гладьте макушку и щёки';
+        }
+      }
+      if (rxTimer > 0) { rxTimer = Math.max(0, rxTimer - dt); if (rxTimer === 0 && !strokeZone) touchChip.textContent = 'Гладьте макушку и щёки'; }
+      blinkTimer -= dt;
+      if (blinkTimer <= 0 && blinkPhase === 0) blinkPhase = 0.001;
+      let blinkAmt = 0;
+      if (blinkPhase > 0 && !strokeZone) {
+        blinkPhase += dt * 6.8;
+        if (blinkPhase >= Math.PI) { blinkPhase = 0; blinkTimer = 2.2 + Math.random() * 3.2; }
+        else blinkAmt = Math.sin(blinkPhase);
+      }
+
+      if (flashT > 0) flashT -= dt;
+      setFace(strokeZone === 'head' ? 'headpat' : strokeZone === 'face' ? 'facerub' : (flashT > 0 ? flashFace : state));
+      fTop.setAttribute('transform', 'translate(0,' + (Math.sin(t * 3.2) * 1.6).toFixed(2) + ')');
+      updHearts(dt);
+      { const hp = strokeZone === 'head' ? HS.pat : strokeZone === 'face' ? HS.rub : (HS[state] || HS.idle), hkey = hp[0] + hp[1]; if (hkey !== hk) { hk = hkey; setHands(hp[0], hp[1]); } }
+      const breath = Math.sin(t * 2.25);
+      let tPx = 0, tPy = breath * -1.1, tPt = 0, tTt = px * 1.1, tNt = px * 1.4, tHr = px * 4.5, tHx = 0;
+      let tSl = -2.2 + Math.sin(t*1.65)*1.3, tEl = -5.5 + Math.sin(t*1.65-0.5)*1.8, tWl = 3.2 + Math.sin(t*1.65-1.0)*2.1;
+      let tSr = 2.0 + Math.sin(t*1.45+0.9)*1.1, tEr = 4.2 + Math.sin(t*1.45+0.4)*1.5, tWr = -2.5 + Math.sin(t*1.45-0.2)*1.8;
+      let tHl = 0, tKl = 0, tAl = 0, tHrL = 0, tKr = 0, tAr = 0;
+
+      if (state === 'happySway') {
+        const sw = Math.sin(t * 2.35), db = Math.abs(Math.sin(t * 2.35));
+        tPx = sw * 8.5; tPy = -db * 3.8; tPt = sw * 3.4; tTt = -sw * 4.2; tNt = sw * 2.2; tHr = sw * 4.8;
+        tHl = -sw * 3.2; tKl = Math.max(0, sw) * 5.2; tAl = -tHl - tKl * 0.85;
+        tHrL = -sw * 3.2; tKr = Math.max(0, -sw) * 5.2; tAr = -tHrL - tKr * 0.85;
+        tSl = -7.5 + sw * 6.5; tEl = -16 + Math.sin(t*2.35-0.55)*9.5; tWl = 8 + Math.sin(t*2.35-1.1)*10.5;
+        tSr = 7.5 + sw * 6.5; tEr = 14.5 + Math.sin(t*2.35-0.55)*8.5; tWr = -7 + Math.sin(t*2.35-1.1)*9.5;
+      } else if (state === 'playful') {
+        const pw = Math.sin(t * 2.8);
+        tPx = pw * 5.2; tPy = -Math.abs(pw) * 3.2; tPt = pw * 2.4; tTt = -pw * 3.1; tHr = pw * 6.2;
+        tSl = -24 + pw * 4.5; tEl = -52 + Math.sin(t*2.8-0.5)*7.5; tWl = 16 + Math.sin(t*2.8-1.0)*9.0;
+      } else if (state === 'wave') {
+        const wv = Math.sin(t * 4.6);
+        tTt = -2.2; tHr = 4.5 + Math.sin(t*2.2)*2.2;
+        tSl = -46 + wv * 6; tEl = -64 + Math.sin(t*4.6-0.45)*14; tWl = 12 + Math.sin(t*4.6-0.9)*18;
+      } else if (state === 'excited') {
+        const hp = Math.abs(Math.sin(t * 5.6));
+        tPy = -hp * 6.2; tPx = Math.sin(t * 2.8) * 3.5; tTt = Math.sin(t * 2.8) * 2.5; tHr = Math.sin(t * 2.8) * 4.2;
+        tSl = -16 - hp * 9; tEl = -26 - hp * 11; tSr = 15 + hp * 8.5; tEr = 24 + hp * 10.5;
+      } else if (state === 'lookAround') {
+        tHr += Math.sin(t * 1.4) * 6.8; tNt += Math.sin(t * 1.4) * 3.2;
+      } else if (state === 'shy') {
+        tPx = -2.8; tPt = -1.6; tTt = -2.2; tHr = -5.2; tSl = -10.5; tEl = -24; tSr = 9.5; tEr = 22;
+      } else if (state === 'happy') {
+        const hb = Math.abs(Math.sin(t * 4.8));
+        tPy = -hb * 4.2; tHr += Math.sin(t * 4.8) * 3.2; tSl -= 8.5; tEl -= 14; tSr += 8.0; tEr += 13;
+      } else if (state === 'evil') {
+        tHr += -4.2 + Math.sin(t * 1.8) * 1.5; tSl -= 6.5; tEl -= 18;
+      } else if (state === 'angry') {
+        tHr += Math.sin(t * 9.0) * 0.9; tSl = -6; tEl = -14; tSr = 6; tEr = 14;
+      } else if (state === 'sad') {
+        tPy += 1.8; tTt -= 1.5; tNt -= 2.2; tHr += -3.2 + Math.sin(t * 1.5) * 1.2;
+      } else if (state === 'curious') {
+        tNt += 3.5; tHr += 7.5 + Math.sin(t * 2.1) * 1.6; tEl -= 8.5;
+      } else if (state === 'surprised') {
+        tPy -= 2.8; tSl = -14; tEl = -22; tSr = 14; tEr = 22;
+      }
+
+      if (strokeZone === 'head') {
+        const w = Math.max(0.25, strokeWarmth);
+        tHr += (strokeDirX * 6.5 + Math.sin(t * 3.2) * 2.4) * w;
+        tNt += strokeDirX * 2.8 * w;
+        tHx += strokeDirX * 2.6 * w;
+      } else if (strokeZone === 'face') {
+        const w = Math.max(0.25, strokeWarmth);
+        const side = strokeDirX === 0 ? -1 : Math.sign(strokeDirX);
+        tHr += (side * 8.2 + Math.sin(t * 3.8) * 1.6) * w;
+        tNt += side * 3.2 * w;
+        tHx += side * 4.4 * w;
+        tSl = -11.5 * w; tEl = -26 * w; tSr = 10.5 * w; tEr = 24 * w;
+      }
+
+      sp.px = step(sp.px, tPx, 65, 8.2, dt); sp.py = step(sp.py, tPy, 72, 8.8, dt); sp.pt = step(sp.pt, tPt, 62, 8.0, dt);
+      sp.tt = step(sp.tt, tTt, 58, 8.0, dt); sp.nt = step(sp.nt, tNt, 65, 8.5, dt); sp.hr = step(sp.hr, tHr, 65, 8.5, dt); sp.hx = step(sp.hx, tHx, 75, 9.5, dt);
+      sp.sl = step(sp.sl, tSl, 62, 7.8, dt); sp.el = step(sp.el, tEl, 56, 7.2, dt); sp.wl = step(sp.wl, tWl, 52, 6.6, dt);
+      sp.sr = step(sp.sr, tSr, 62, 7.8, dt); sp.er = step(sp.er, tEr, 56, 7.2, dt); sp.wr = step(sp.wr, tWr, 52, 6.6, dt);
+      sp.hl = step(sp.hl, tHl, 68, 8.5, dt); sp.kl = step(sp.kl, tKl, 68, 8.5, dt); sp.al = step(sp.al, tAl, 72, 8.8, dt);
+      sp.hrL = step(sp.hrL, tHrL, 68, 8.5, dt); sp.kr = step(sp.kr, tKr, 68, 8.5, dt); sp.ar = step(sp.ar, tAr, 72, 8.8, dt);
+      sp.tail = step(sp.tail, Math.sin(t * 2.2) * 4.5 * phys, 30, 3.8, dt);
+      sp.skirt = step(sp.skirt, (-sp.px.v * 0.14 + Math.sin(t * 2.0) * 1.6) * phys, 48, 4.8, dt);
+      sp.hair = step(sp.hair, (-sp.hr.p * 0.35 + Math.sin(t * 1.8) * 2.0) * phys, 38, 4.2, dt);
+      sp.bangs = step(sp.bangs, (-sp.hr.p * 0.22 + Math.sin(t * 2.3) * 0.9) * phys, 64, 6.0, dt);
+      sp.ears = step(sp.ears, (-sp.hr.p * 0.3 + Math.sin(t * 1.6) * 1.5) * phys, 42, 4.5, dt);
+
+      if (jPelvis) jPelvis.setAttribute('transform', 'translate(' + sp.px.p.toFixed(2) + ',' + sp.py.p.toFixed(2) + ') rotate(' + sp.pt.p.toFixed(2) + ' -4 310)');
+      if (jTorso) jTorso.setAttribute('transform', 'rotate(' + sp.tt.p.toFixed(2) + ' -3 292)');
+      if (jNeck) jNeck.setAttribute('transform', 'rotate(' + sp.nt.p.toFixed(2) + ' -3 200)');
+      if (jHead) jHead.setAttribute('transform', 'translate(' + sp.hx.p.toFixed(2) + ',0) rotate(' + sp.hr.p.toFixed(2) + ' -3 178)');
+      if (jShoulderL) jShoulderL.setAttribute('transform', 'rotate(' + sp.sl.p.toFixed(2) + ' -30 212)');
+      if (jElbowL) jElbowL.setAttribute('transform', 'rotate(' + sp.el.p.toFixed(2) + ' -50.5 292)');
+      if (jWristL) jWristL.setAttribute('transform', 'rotate(' + sp.wl.p.toFixed(2) + ' -56.5 380)');
+      if (jShoulderR) jShoulderR.setAttribute('transform', 'rotate(' + sp.sr.p.toFixed(2) + ' 26 212)');
+      if (jElbowR) jElbowR.setAttribute('transform', 'rotate(' + sp.er.p.toFixed(2) + ' 46.5 292)');
+      if (jWristR) jWristR.setAttribute('transform', 'rotate(' + sp.wr.p.toFixed(2) + ' 52.5 380)');
+      if (jHipL) jHipL.setAttribute('transform', 'rotate(' + sp.hl.p.toFixed(2) + ' -31 384)');
+      if (jKneeL) jKneeL.setAttribute('transform', 'rotate(' + sp.kl.p.toFixed(2) + ' -29 507)');
+      if (jAnkleL) jAnkleL.setAttribute('transform', 'rotate(' + sp.al.p.toFixed(2) + ' -28 688)');
+      if (jHipR) jHipR.setAttribute('transform', 'rotate(' + sp.hrL.p.toFixed(2) + ' 23 384)');
+      if (jKneeR) jKneeR.setAttribute('transform', 'rotate(' + sp.kr.p.toFixed(2) + ' 21 507)');
+      if (jAnkleR) jAnkleR.setAttribute('transform', 'rotate(' + sp.ar.p.toFixed(2) + ' 20 688)');
+      if (jTail) jTail.setAttribute('transform', 'rotate(' + sp.tail.p.toFixed(2) + ' -30 356)');
+      if (jSkirt) jSkirt.setAttribute('transform', 'rotate(' + sp.skirt.p.toFixed(2) + ' -4 306)');
+      if (jBackHair) jBackHair.setAttribute('transform', 'rotate(' + sp.hair.p.toFixed(2) + ' -2 110)');
+      if (jFrontHair) jFrontHair.setAttribute('transform', 'rotate(' + sp.bangs.p.toFixed(2) + ' -2 84)');
+      if (jEarsHorns) jEarsHorns.setAttribute('transform', 'rotate(' + sp.ears.p.toFixed(2) + ' -2 112)');
+      if (jEyes) { const g = face.g || [0,0], gx = g[0] + (state === 'lookAround' ? Math.sin(t * 1.4) * 3 : 0);
+        jEyes.setAttribute('transform', 'translate(0,137.5) scale(1,' + ((face.sy || 1) * (1 - blinkAmt * 0.85)).toFixed(2) + ') translate(0,-137.5)');
+        irisEl.setAttribute('transform', 'translate(' + Math.max(-3.5, Math.min(3.5, px * 1.8 + gx)).toFixed(2) + ',' + Math.max(-2.5, Math.min(2.5, py * 1.2 + g[1])).toFixed(2) + ')'); }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
